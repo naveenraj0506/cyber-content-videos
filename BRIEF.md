@@ -16,8 +16,16 @@ Still technical enough that a security engineer learns the real mechanism.
 - Hidden gems only. Avoid well-known topics such as confused deputy, SQLi, XSS,
   phishing and Stuxnet.
 - Concept first. Real incidents appear only as a short payoff at the end.
-- Backlog: Unicode case-mapping collisions.
-- Done: Invisible Salamanders (scheduled 2026-11-28 16:00 IST), Partitioning Oracle (2026-11-28 02:55 IST), WorstFit (rendered 2026-11-30, awaiting review), Psychic Signatures (rendered 2026-11-30, awaiting review).
+- Backlog: (empty; see candidates below).
+- Done: Invisible Salamanders (scheduled 2026-11-28 16:00 IST), Partitioning Oracle (2026-11-28 02:55 IST), WorstFit (rendered 2026-11-30, awaiting review), Psychic Signatures (rendered 2026-11-30, awaiting review), Unicode case-mapping collisions / dotless i (rendered 2026-11-30, awaiting review).
+
+## Backlog candidates (needs owner OK)
+Added 2026-11-30. Not produced until the owner moves them into the backlog.
+1. **Terrapin (CVE-2023-48795):** an attacker in the middle can quietly delete the first messages of an SSH session, so the SSH extension negotiation message is dropped and security features are downgraded, without either side noticing. Bäumer, Brinkmann, Schwenk, USENIX Security 2024. https://www.usenix.org/conference/usenixsecurity24/presentation/b%C3%A4umer · https://github.com/CVEProject/cvelistV5/blob/main/cves/2023/48xxx/CVE-2023-48795.json
+2. **BlastRADIUS (CVE-2024-3596):** a 1990s MD5 "signature" in RADIUS (the protocol behind many Wi-Fi, VPN and router logins) can be forged with a chosen-prefix collision, turning "Access-Reject" into "Access-Accept". https://github.com/CVEProject/cvelistV5/blob/main/cves/2024/3xxx/CVE-2024-3596.json
+3. **TunnelVision (CVE-2024-3661):** a rogue DHCP server on the café Wi-Fi uses option 121 (classless static routes) to steer traffic around the VPN tunnel, while the VPN still says "connected". https://github.com/CVEProject/cvelistV5/blob/main/cves/2024/3xxx/CVE-2024-3661.json
+4. **The "forbidden attack" (AES-GCM nonce reuse):** reuse one nonce, and an attacker can recover the authentication key and forge messages. Researchers found real HTTPS servers doing it. Böck, Zauner, Devlin, Somorovsky, Jovanovic, "Nonce-Disrespecting Adversaries", USENIX WOOT 2016. https://www.usenix.org/conference/woot16/workshop-program/presentation/bock · https://eprint.iacr.org/2016/475
+5. **Hertzbleed (CVE-2022-24436):** CPU frequency scaling turns a power side channel into a timing side channel that can be measured remotely, which they used to extract SIKE keys over the network. Wang et al., USENIX Security 2022. https://www.usenix.org/conference/usenixsecurity22/presentation/wang-yingchen · https://github.com/CVEProject/cvelistV5/blob/main/cves/2022/24xxx/CVE-2022-24436.json
 
 ## Accuracy (strict)
 - Every claim is checked against primary sources (papers, CVE advisories,
