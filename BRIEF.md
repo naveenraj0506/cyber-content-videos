@@ -16,9 +16,8 @@ Still technical enough that a security engineer learns the real mechanism.
 - Hidden gems only. Avoid well-known topics such as confused deputy, SQLi, XSS,
   phishing and Stuxnet.
 - Concept first. Real incidents appear only as a short payoff at the end.
-- Backlog: WorstFit (CVE-2024-4577), Psychic
-  Signatures (CVE-2022-21449), Unicode case-mapping collisions.
-- Done: Invisible Salamanders (scheduled 2026-11-28 16:00 IST), Partitioning Oracle (2026-11-28 02:55 IST).
+- Backlog: Unicode case-mapping collisions.
+- Done: Invisible Salamanders (scheduled 2026-11-28 16:00 IST), Partitioning Oracle (2026-11-28 02:55 IST), WorstFit (rendered 2026-11-30, awaiting review), Psychic Signatures (rendered 2026-11-30, awaiting review).
 
 ## Accuracy (strict)
 - Every claim is checked against primary sources (papers, CVE advisories,
