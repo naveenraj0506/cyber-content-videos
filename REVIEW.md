@@ -1,4 +1,14 @@
-# Review batch: 2026-12-03
+# Review batch: 2026-12-04
+
+**No new Shorts this run, and no new candidates.** Nothing is published or scheduled.
+
+Why: the BRIEF.md backlog is still empty, and all 10 researched candidates (items 1–10 under "Backlog candidates (needs owner OK)", added 2026-11-30 and 2026-12-03) are still waiting for your OK. Videos are only made from approved backlog topics. I didn't add a third set of 5 because 10 unreviewed candidates are already waiting; more wouldn't unblock anything.
+
+To unblock the next run, reply in Claude with 2+ candidate numbers to approve (e.g. "approve 1, 7"), or move them into "Backlog" in BRIEF.md. Also still awaiting review: WorstFit, Psychic Signatures and Dotless i (see below).
+
+---
+
+# Earlier run: 2026-12-03
 
 **No new Shorts this run.** Nothing is published or scheduled.
 
