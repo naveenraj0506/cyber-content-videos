@@ -1,4 +1,41 @@
-# Review batch: 2026-12-06
+# Review batch: 2026-12-07
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both have a full peer-reviewed USENIX paper that I could read end to end from usenix.org, so every line is sourced from the primary paper (most other candidates' primary write-ups are blocked from this session). Hertzbleed has the broadest hook of the remaining candidates ("your CPU's speed can leak a secret key", and every viewer owns a CPU), an everyday analogy (a runner slowing down on a hot day) and a strong twist (even "constant-time" crypto code leaks). Terrapin has a very clear "how is that even possible?" hook (a message deleted from an encrypted connection with no alarm), a perfect analogy (page numbers in a letter: slip in an extra page, tear out a real one, the count still matches) and a big real-world number (71.6% of SSH servers supported an affected mode). Both moved into "Backlog" in BRIEF.md; 6 candidates remain, so no new research was needed this run.
+
+## 1. Hertzbleed (CVE-2022-24436 / CVE-2022-23823)
+- **Title:** Your CPU's Speed Can Leak a Secret Key 🔥
+- **Length:** 82.7 s
+- **Hook:** "Your CPU's speed... can give away a secret key. Over the network."
+- **Summary:** Modern Intel and AMD chips lower their clock speed when they draw too much power, and the power they draw depends on the data they're processing. Different speed means a different finish time, so a secret leaks into reply times, even in "constant-time" code. The researchers sent booby-trapped messages to SIKE (a post-quantum scheme) that make the math get stuck on zeros only when a key-bit guess is right; zeros draw less power, the chip speeds up, and the reply comes sooner. Bit by bit, over the network in their lab, they recovered the full key from Cloudflare's CIRCL (36 h) and Microsoft's PQCrypto-SIDH (89 h). Public June 2022. Fix: the libraries now reject trap messages; turning off Turbo Boost also stops it but costs a lot of performance.
+- **Files:** `videos/2026-12-07-hertzbleed/video.mp4`, `videos/2026-12-07-hertzbleed/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, true peak −2.3 dBFS; every frame (1 per second) reviewed over 2 rounds plus spot checks. Fixed: an empty runner screen, a definition overflowing its box, two labels touching their boxes, and rows appearing late. Trimmed from 84.9 s to 82.7 s.
+- **Unsure about:** (a) 82.7 s is above the 60–75 s sweet spot (inside the brief's 60–90 s). If you want it shorter, line 8 ("But crypto code takes the same time…") and its answer could go, but they carry the twist. (b) "Turning off turbo mode also blocks it": the paper says this prevented the leak in their tests with standard settings, and adds it "may not be sufficient" with custom power limits. (c) The title says "can leak a secret key": shown on a real library in a lab, not an attack seen in the wild; the cover says "in a lab test". (d) The intel.com and amd.com advisories linked from the CVEs weren't checked (vendor sites have been blocked in earlier runs); everything comes from the paper and the CVE records.
+
+## 2. Terrapin (CVE-2023-48795)
+- **Title:** Someone Can Delete an Encrypted Message… Unnoticed 🐢
+- **Length:** 77.2 s
+- **Hook:** "Someone can delete a message from your encrypted connection... and neither side notices."
+- **Summary:** SSH gives every message a hidden sequence number that goes into its integrity check, so deleting one should be caught. But the unencrypted hello isn't fully authenticated: an attacker in the middle slips in one "ignore me" message, which your laptop ignores but still counts, so its count is one ahead. The counts aren't reset when encryption starts, so the attacker deletes the server's first encrypted message and the counts line up again, with no alarm. That message is often the list of extra security features (e.g. OpenSSH 9.5's keystroke-timing defense stays off). 71.6% of SSH servers supported an affected mode in the researchers' Oct 2023 scan; public on 18 Dec 2023. Fix: "strict kex" (reset the count, hang up on unexpected hello messages) on both client and server.
+- **Files:** `videos/2026-12-07-terrapin/video.mp4`, `videos/2026-12-07-terrapin/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS (after the renderer caught one sign outside the safe zone); 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, true peak −3.8 dBFS; every frame (1 per second) reviewed, then fixed frames re-checked over 2 more renders. Fixed: an off-safe-zone sign, an edge-to-edge hook title and cover line, and an arrow crossing the "ignore me" label.
+- **Unsure about:** (a) The title says "Someone Can Delete an Encrypted Message": true for the first message(s) of the connection only, which the video explains; the attacker also has to be in the middle of the connection. (b) The video doesn't name the affected encryption modes in the voice (ChaCha20-Poly1305, CBC-EtM); they're in the description. (c) terrapin-attack.com and vendor advisories were blocked; everything comes from the USENIX paper and the CVE record.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither depicts real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Batch is piling up: publish the backlog.** Seven finished Shorts are now waiting for review (WorstFit, Psychic Signatures, Dotless i, KeyTrap, TunnelVision, Hertzbleed, Terrapin). Shorts reach and subscriber growth reward a steady cadence; approving them in one go and scheduling 2 a day (10:00 and 16:00 IST, weekdays) would fill the next 3–4 weekdays without any new production.
+2. **A "Hidden Gems" playlist plus end-screen loop.** Put every Short in one playlist and, in each pinned comment, point to the most related video (Hertzbleed ↔ KeyTrap: "how one tiny detail freezes or leaks a server"; Terrapin ↔ TunnelVision: "your secure connection isn't as sealed as you think"). Related-video chains raise session time, which helps the 10M Shorts-views path and converts binge-watchers to subscribers.
+
+## Notes
+- Sources blocked or unreachable from this session this run: hertzbleed.com, terrapin-attack.com, blastradius.fail, sec-consult.com, postfix.org, binarly.io, kb.cert.org, exim.org, eprint.iacr.org, the WOOT'16 PDF on usenix.org.
+- Renderer: built from the 2026-12-06 KeyTrap render.py (itself from the Partitioning Oracle template) with all QA checks unchanged; only LINES, the overlay timeline, expressions and the cover changed. As before, the render used `python3.13`.
+
+---
+
+# Earlier batch: 2026-12-06 (KeyTrap, TunnelVision), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
