@@ -1,4 +1,42 @@
-# Review batch: 2026-12-07
+# Review batch: 2026-12-08
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** of the 6 remaining candidates, these have the broadest everyday hooks. SMTP smuggling is about email, which every viewer uses: "a fake email hidden inside a real one that still passes the sender check", with a "THE END card" analogy and a strong twist (the 2008 email standard already said the sloppy ending must NOT count). BlastRADIUS has the clearest stakes of any candidate ("a login server said NO, the attacker turned it into YES, no password"), a wax-seal analogy, and a payoff with recognisable names (Okta with two-factor on, a Cisco firewall). BlastRADIUS also has a full peer-reviewed USENIX paper I could read end to end; SMTP smuggling rests on the two CVE records, Exim's own advisory and the RFCs, which together cover the whole mechanism. PKfail and the AES-GCM "forbidden attack" were skipped because their primary write-ups (binarly.io, kb.cert.org, eprint, the WOOT PDF) are blocked from this session. Both moved into "Backlog" in BRIEF.md; 4 candidates remain (forbidden attack, Raccoon, ALPACA, PKfail), so no new research was needed this run.
+
+## 1. BlastRADIUS (CVE-2024-3596)
+- **Title:** A Login Server Said "NO". An Attacker Made It "YES" 🔓
+- **Length:** 80.7 s
+- **Hook:** "A login server said NO... and an attacker turned it into a YES. Without the password."
+- **Summary:** Routers, firewalls and VPNs ask a central RADIUS server (from 1991) "let this person in?". Each yes/no carries a seal: an MD5 fingerprint of the reply plus a shared secret. MD5 has been broken for two decades, so an attacker in the middle can make two different messages share one fingerprint. Requests can carry a note the server must copy back unchanged; the attacker fills it with computed gibberish so the server's real NO and a fake YES share one fingerprint. The seal on the NO fits the YES, so the attacker swaps them and gets in, with no password and no secret. In the researchers' tests it beat an Okta login with two-factor on and a Cisco firewall. Public since July 2024. Fix: require the Message-Authenticator (a second, unforgeable seal) on every message, on both ends; long term, RADIUS only inside TLS.
+- **Files:** `videos/2026-12-08-blastradius/video.mp4`, `videos/2026-12-08-blastradius/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.1 LUFS, peak −2.5 dBFS; every frame (1 per second) reviewed over 2 rounds plus full-size spot checks. Fixed: length (89.5 → 80.7 s), an overflowing cover badge, a cover line that overclaimed ("even with 2FA" → "shown in lab tests"), pills touching seal icons, an edge-to-edge header, and three late-filling rows. Remaining: ~3 s of dim placeholder rows on the RADIUS screen.
+- **Unsure about:** (a) The name "BlastRADIUS" comes from the researchers' site (blastradius.fail), which the CVE record links to; the paper itself doesn't use the name, and the site is blocked here. (b) The attack only works if the device waits long enough: the researchers needed about 5 minutes (under 10 for Okta) and set long timeouts in their lab, while common defaults are 30–60 s. The paper says a well-funded attacker would be tens to hundreds of times faster, and it rejects shorter timeouts as a fix. The video makes no speed claim and says "in the researchers' tests". (c) Most enterprise Wi-Fi uses EAP, which the paper calls "less practically exploitable", so the video says "routers, firewalls and VPNs", not Wi-Fi. (d) First draft was 89.5 s; I trimmed it to 80.7 s and cut "86 vendors notified" for length.
+
+## 2. SMTP smuggling (CVE-2023-51764 Postfix / CVE-2023-51766 Exim)
+- **Title:** A Fake Email Was Hiding Inside a Real One 📨
+- **Length:** 79.7 s
+- **Hook:** "A fake email can hide inside a real one... and still pass the sender check."
+- **Summary:** Mail servers end each email with a line holding a single dot between two proper line breaks. Postfix and Exim also accepted a "sloppy" half line break (`<LF>.<CR><LF>`) that some other popular servers don't treat as the end. So an attacker writes one email with a fake ending and then a whole second email from someone else's address. Their own mail server passes it along as one email; the receiving server sees an end and reads the rest as a brand-new email. Because it really arrived from a real mail server, SPF (the list of servers allowed to send a domain's email) passes if that server is on the faked domain's list. RFC 5321 already said a bare-line-feed dot line must NOT end an email. Public December 2023; Postfix and Exim shipped fixes (Postfix `smtpd_forbid_bare_newline=yes`, Exim 4.97.1).
+- **Files:** `videos/2026-12-08-smtp-smuggling/video.mp4`, `videos/2026-12-08-smtp-smuggling/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS (after the renderer caught two over-wide titles); 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.1 LUFS, peak −3.7 dBFS; every frame (1 per second) reviewed over 2 rounds plus full-size spot checks. Fixed: two over-wide titles, a half-empty SPF screen (now shows an example allowed-list and the PASS result), a late SMTP term card, and edge-to-edge cover lines. Remaining: ~2 s of dim placeholder rows on the "two readings" screen.
+- **Unsure about:** (a) The CVE records say smuggling allows "bypass of an SPF protection mechanism"; the condition "if that server may send for the faked address" is my reading of how SPF works (RFC 7208), shown on screen as an example list. SEC Consult's write-up, which explains the SPF part in detail, was blocked. (b) No outbound mail provider is named, because I couldn't read the researchers' write-up. (c) "Went public in December 2023" uses the CVE publication date (24 Dec 2023). (d) The video only talks about SPF; DKIM/DMARC aren't covered by the sources I read, so they're left out.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither depicts real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Lead the queue with SMTP smuggling on a weekday 16:00 IST slot.** It's the most mainstream hook so far (everyone has email, and "fake email that passes the check" connects to phishing awareness without being a phishing video). Use its pinned comment to ask "Would your company's mail server have caught this?" to pull early comments, which help Shorts distribution.
+2. **A "Broken Seals" mini-series.** BlastRADIUS, Invisible Salamanders, Psychic Signatures and Terrapin are all "the seal/checksum that should have caught it, didn't" stories. Put them in one playlist titled "Broken Seals" and add "Broken Seals #N" to the end card or the first description line. Viewers who finish one have an obvious next video, which lifts session time and subscriber conversion.
+
+## Notes
+- Sources blocked or unreachable this run: blastradius.fail, sec-consult.com, postfix.org, binarly.io, kb.cert.org, lwn.net, openwall.com, fahrplan.events.ccc.de. Reachable: usenix.org (BlastRADIUS paper), the CVE Program records on GitHub, the Exim advisory in the Exim GitHub repository, rfc-editor.org.
+- Renderer: built from the 2026-12-07 Terrapin render.py (itself from the Partitioning Oracle template) with all QA checks unchanged; only LINES, the overlay timeline, word cues and the cover changed. As before, the render used `python3.13`.
+- 9 finished Shorts are now waiting for review (WorstFit, Psychic Signatures, Dotless i, KeyTrap, TunnelVision, Hertzbleed, Terrapin, BlastRADIUS, SMTP smuggling).
+
+---
+
+# Earlier batch: 2026-12-07 (Hertzbleed, Terrapin), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
