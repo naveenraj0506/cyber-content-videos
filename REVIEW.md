@@ -1,4 +1,43 @@
-# Review batch: 2026-12-08
+# Review batch: 2026-12-09
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** of the 4 remaining candidates, PKfail has the strongest curiosity hook of anything we've made: the master key guarding a PC's startup was literally named "DO NOT TRUST". That's a real, quotable fact (the certificate name in Binarly's advisory), and it comes with a real incident (the secret half leaked in a data breach) plus brands everyone knows (Dell, Acer, Lenovo, Gigabyte, Supermicro). It was skipped last run because binarly.io was blocked; this time I found Binarly's full advisory in their own GitHub repository, so every line is sourced. ALPACA targets the most familiar security symbol there is, the browser padlock ("the padlock was real, the server was wrong"), with an everyday analogy (one ID badge for a whole company that says which company, not which job) and a full peer-reviewed USENIX paper I could read end to end. Raccoon was skipped because its mechanism (timing of leading zero bytes plus the Hidden Number Problem) is hard to make beginner-friendly in 80 s, and the "forbidden attack" because its primary sources (eprint, the WOOT PDF) are still blocked. Both picks moved into "Backlog" in BRIEF.md. Only 2 candidates were left after that, so I researched and added 3 new ones (FragAttacks, SSID Confusion, GoFetch), each with a primary source.
+
+## 1. PKfail (CVE-2024-8105)
+- **Title:** Hundreds of Devices Trusted a Key Named "DO NOT TRUST" 🔑
+- **Length:** 80.0 s
+- **Hook:** "DO NOT TRUST. That was the real name on a master key... guarding the startup of hundreds of devices."
+- **Summary:** Secure Boot works like a bouncer: startup code only runs if it's signed by someone on the guest list. At the top sits one master key, the Platform Key; whoever holds its secret half can rewrite the list. AMI made test keys for developers, named "DO NOT TRUST - AMI Test PK", and device makers shipped them as the real key. Binarly found the secret half of one in a leaked data breach, so an attacker who already has admin rights can add their own key, sign any startup code, and it runs with Secure Boot still on. Found in firmware from Acer, Dell, Gigabyte, Lenovo, Supermicro and more; public since July 2024. Fix: a firmware update that replaces the master key. Quick check: a Platform Key named DO NOT TRUST means the device is affected.
+- **Files:** `videos/2026-12-09-pkfail/video.mp4`, `videos/2026-12-09-pkfail/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, peak −2.4 dBFS; every frame (1 per second) reviewed over 2 renders. Fixed: four diagram screens that sat half-empty for 3–4 s, and a cover line made more exact ("was the name of a real PC master key"). Remaining: ~2 s of dim placeholder on two screens.
+- **Unsure about:** (a) "Through your device maker's firmware update": Binarly's fix is "rekeying the Platform Key with a new trusted key"; that this comes as a firmware update is my reading of the vendor advisories linked from the advisory and CVE (Intel, Supermicro, Dell, Fujitsu, Gigabyte), which were blocked here. (b) "Hundreds of devices" is Binarly's wording; its table lists 822 firmware images (648 of them Gigabyte), released 2012–2024. The list is "potentially vulnerable" firmware, not confirmed attacks. (c) The video stresses the attacker needs admin rights first (CVSS PR:H), and makes no claim of use in the wild. (d) The Platform Key → KEK → db chain is simplified to "master key → guest list"; the description names KEK and db.
+
+## 2. ALPACA (CVE-2021-3618)
+- **Title:** The Padlock Was Real. The Server Was Wrong. 🔒
+- **Length:** 79.9 s
+- **Hook:** "The padlock was real... but your browser was talking to the wrong server."
+- **Summary:** The padlock checks a server's ID badge (its certificate). Many companies use one badge for every server (*.bank.com), and the badge says which company, not which job. So with a web page the attacker controls and a position on your network, a request meant for the bank's website is rerouted to the bank's file server; the badge matches and the padlock stays on. A lenient file server skips the web lines it doesn't understand and obeys hidden commands like "save this as a file", and that file holds your login cookie, so the attacker can act as you. 1.4 million web servers were exposed to this mix-up; in the lab, 13 of 25 popular mail and file servers could be abused. Fix: browsers already say which protocol they want (ALPN); servers should hang up when it isn't theirs.
+- **Files:** `videos/2026-12-09-alpaca/video.mp4`, `videos/2026-12-09-alpaca/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS (after the renderer caught an over-wide header and a cover line too close to the edge); 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, peak −2.9 dBFS; every frame (1 per second) reviewed over 2 renders plus full-size spot checks. Fixed: two half-empty screens, an arrow crossing a label, and a box touching a label.
+- **Unsure about:** (a) The FTP "upload attack" really takes two requests and a guessed data port; the video simplifies it to "save this as a file". (b) The paper gives two different counts for actually exploitable web servers (114k in the abstract, 119k in the introduction), so the video uses only the 1.4M "mix-up was possible" figure. (c) The paper itself says real-world impact "is limited and difficult to assess from lab experiments alone"; the video says "where this mix-up was possible" and "in their lab", and claims no attacks in the wild. (d) alpaca-attack.com and the Red Hat/Debian links in the CVE record were blocked; everything comes from the USENIX paper and the CVE record.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither depicts real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Make PKfail the next upload, and use its built-in call to action.** "Check if your PC's master key says DO NOT TRUST" is something viewers can actually do, which drives comments ("mine says…"). Pin a comment like "Did you check yours? If your Platform Key is named DO NOT TRUST, look for a firmware update." (Binarly's advisory also gives a one-line check for Linux and Windows, which could go in the pinned comment.) Comment activity in the first hour is one of the strongest Shorts distribution signals.
+2. **A recurring "Trust Issues" series for the padlock / certificate / key stories.** PKfail, ALPACA, Psychic Signatures, Terrapin and BlastRADIUS are all "the thing you trust didn't check what you think". A consistent title prefix ("Trust Issues #1: …") or end-card line, plus a playlist, gives binge-watchers an obvious next video and makes the channel's theme clear to new viewers deciding whether to subscribe. Pair it with the earlier "Broken Seals" idea, or pick one of the two names.
+
+## Notes
+- 11 finished Shorts are now waiting for review (WorstFit, Psychic Signatures, Dotless i, KeyTrap, TunnelVision, Hertzbleed, Terrapin, BlastRADIUS, SMTP smuggling, PKfail, ALPACA). At 2 a day (10:00 and 16:00 IST, weekdays), that's over a week of uploads already made.
+- New candidates added to BRIEF.md: 11 FragAttacks (USENIX Security 2021, readable), 12 SSID Confusion (CVE record only; the WiSec paper and the Top10VPN write-up were blocked), 13 GoFetch (USENIX Security 2024, readable). 5 candidates remain.
+- Sources blocked or unreachable this run: binarly.io, kb.cert.org, supermicro.com, intel.com, gigabyte.com, uefi.org, security.ts.fujitsu.com, alpaca-attack.com, raccoon-attack.com, eprint.iacr.org, the WOOT'16 PDF, papers.mathyvanhoef.com, top10vpn.com. Reachable: usenix.org, the CVE Program records on GitHub, Binarly's GitHub advisory repository.
+- Renderer: built from the 2026-12-08 BlastRADIUS render.py (itself from the Partitioning Oracle template) with all QA checks unchanged; only the docstring, LINES, the overlay timeline, word cues, expressions and the cover changed, and the cover check also flags text too close to the sides. As before, the render used `python3.13`.
+
+---
+
+# Earlier batch: 2026-12-08 (BlastRADIUS, SMTP smuggling), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
