@@ -1,4 +1,43 @@
-# Review batch: 2026-12-11
+# Review batch: 2026-12-12
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** the "forbidden attack" had been stuck because its papers (eprint, the usenix WOOT PDF) are blocked here. This run I found the authors' own LaTeX source of the WOOT paper in their GitHub repository, so every line is sourced from the primary paper. It has a strong title hook ("encryption's one forbidden rule"), an analogy anyone gets (a seal whose one-time number must never repeat: reuse it and the hidden mask cancels out), a real incident with recognisable names (several Visa web pages and Deutsche Börse among 184 servers), and a clean fix ("count up, never guess"). Of the other three old candidates, Raccoon is too hard for 80 s and SSID Confusion and BLUFFS still depend on blocked papers, so I added new candidates and picked **Light Commands**, which has the most visual hook of anything we've made ("a laser beam told a smart speaker: open the garage door"). It's a peer-reviewed USENIX Security 2020 paper I read in full from arXiv, involves products viewers own (Alexa, Siri, Google Assistant), and has quotable numbers (110 m, a bell tower 75 m away through a closed window, laser-pointer power). Both picks are now under "Backlog" in BRIEF.md, and the candidates heading is "Backlog candidates".
+
+## 1. The "forbidden attack" (AES-GCM nonce reuse)
+- **Title:** 184 HTTPS Servers Broke Encryption's Forbidden Rule 🔏
+- **Length:** 80.5 s
+- **Hook:** "Encryption has one forbidden rule. In 2016, 184 HTTPS servers broke it."
+- **Summary:** Every HTTPS message carries a seal (authentication tag) made from a secret key plus a nonce, a number that must be used only once. If a server uses the same number twice, both seals hide the same secret mask. Combine them and the mask cancels, leaving a puzzle whose one unknown is the sealing key. One repeat is usually enough, and then an attacker on the network can forge seals and slip fake content into a real encrypted page that the browser accepts (Joux's "forbidden attack"). A 2016 scan found 184 HTTPS servers repeating nonces (some sent one value twice, some always zero), including several Visa web pages and Deutsche Börse, plus about 70,000 servers using random nonces (a risk only on enormous connections). The cause: the standard never clearly said how to pick the number. Fix: count up, never guess; Radware, IBM and A10 patched; TLS 1.3 builds the number for you.
+- **Files:** `videos/2026-12-12-forbidden-attack/video.mp4`, `videos/2026-12-12-forbidden-attack/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, peak −3.4 dBFS; every frame (1 per second) reviewed over 2 renders, plus the full-size cover. Fixed: a strike-through that crossed out "mix" instead of "mask", and the length (85.3 → 80.5 s). Minor: ~2 s with only one envelope on the first seal screen.
+- **Unsure about:** (a) The paper is from 2016; it doesn't say whether Visa, ZBP or Deutsche Börse fixed their servers (most contact attempts went unanswered), so the video says "in 2016" and makes no claim about today. Naming them follows the paper's own text. (b) "SEAL = mask + mix(message, key)" simplifies the GHASH polynomial; the mask really is the nonce-derived Enc_k(J0), so the cancel-out picture is faithful. (c) Source read from the authors' LaTeX source on GitHub (WOOT camera-ready); usenix.org and eprint PDFs were blocked. (d) The voice says "the newest HTTPS encryption" rather than "TLS 1.3" (on screen) to stay within two terms.
+
+## 2. Light Commands (laser voice-command injection)
+- **Title:** A Laser Beam Can Give Orders to Your Smart Speaker 🔦
+- **Length:** 75.5 s
+- **Hook:** "One laser beam... and a smart speaker heard: open the garage door."
+- **Summary:** Smart speakers hear through tiny microphones with a thin membrane. Twist: those microphones also react to light. Make a laser's brightness flicker in the shape of a voice and the microphone hears that voice. The researchers think it's light making a small electric signal in the microphone's chip plus light making the membrane move (signal injection). They reached 110 m, and 75 m from a bell tower through a closed window; laser-pointer power (5 mW) was enough for many smart speakers. It worked on devices with Alexa, Siri, Google Assistant and Portal. Smart speakers had no voice check and some PIN checks had no attempt limit, so in tests they opened a garage door, unlocked a smart lock and unlocked cars. Defences: the laser needs a clear view, devices can compare their microphones (sound reaches all, a laser only one), light-blocking covers, a quick question before risky commands.
+- **Files:** `videos/2026-12-12-light-commands/video.mp4`, `videos/2026-12-12-light-commands/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS (after the renderer caught one over-wide sign); 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, peak −1.1 dBFS; every frame (1 per second) reviewed over 2 renders, plus the full-size cover. Fixed: a chip box that vanished mid-scene, a label touching its box. Minor: the microphone drawings are small at phone size.
+- **Unsure about:** (a) The research is from 2019/2020; the video describes the results then ("had no voice check") and makes no claim about today's devices. (b) The cars could be unlocked (and the Ford started) but not driven away; the voice says only "unlocked cars", the description adds the caveat. The Tesla link was via a third-party Google Assistant integration ("EV Car"). (c) "Opened a garage door" follows the paper's abstract and §6.2 (garage-door commands needed no authentication). (d) No equipment details are given, for laser safety and advertiser-friendliness. (e) Assistant names are text only, no logos.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither depicts real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Start a named series for the physical-world hacks.** Light Commands is the first video where the attack is something you could picture in your own living room. If it does well, the new candidate DolphinAttack (commands hidden in ultrasound) is a natural part 2. Titling them "Your Smart Home Can Hear Things You Can't (Part 1/2)" style, and pinning a comment linking the other, gives viewers a reason to watch the next one and to subscribe.
+2. **Pin a one-question comment that invites answers.** Shorts that get early comments are shown to more people. For these two: "Do you keep a smart speaker near a window?" (Light Commands) and "Did you know HTTPS can be broken by reusing ONE number?" (forbidden attack). Short yes/no prompts get far more replies than open questions.
+
+## Notes
+- 17 finished Shorts are now waiting for review (WorstFit, Psychic Signatures, Dotless i, KeyTrap, TunnelVision, Hertzbleed, Terrapin, BlastRADIUS, SMTP smuggling, PKfail, ALPACA, FragAttacks, GoFetch, Loop DoS, TikTag, forbidden attack, Light Commands).
+- New candidates added to BRIEF.md: 18 Trojan Source (USENIX Security 2023, full arXiv PDF readable) and 19 DolphinAttack (CCS 2017, arXiv abstract page readable; read the full paper before producing). With Raccoon, SSID Confusion and BLUFFS, 5 candidates remain.
+- Sources reachable this run: github.com and raw.githubusercontent.com (nonce-disrespect repository), arxiv.org (Light Commands, Trojan Source PDFs), usenix.org (programme pages, Raccoon PDF). Blocked: eprint.iacr.org, files.usenix.org, export.arxiv.org, raccoon-attack.com.
+- Renderer: built from the 2026-12-11 Loop DoS render.py (itself from the Partitioning Oracle template) with all QA checks unchanged; only the docstring, LINES, pronunciations, word cues, expressions, the overlay timeline and the cover changed. New helpers: sealed envelope and browser window (forbidden attack); speaker, microphone cut-away, laser, voice wave and sparkle (Light Commands).
+
+---
+
+# Earlier batch: 2026-12-11 (Loop DoS, TikTag), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
