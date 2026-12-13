@@ -1,4 +1,43 @@
-# Review batch: 2026-12-12
+# Review batch: 2026-12-13
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** of the 5 remaining candidates, these two had the strongest hooks and full papers I could read end to end from arXiv. **Trojan Source** has a hook that every developer (and a lot of non-developers) feels at once: "this code looks safe to every human who reads it, but the computer runs something else". The analogy is simple (invisible marks that flip text order, which your screen obeys and the compiler ignores), it has a concrete demo from the paper (Alice's balance should drop from 100 to 50 but stays 100), a CVE, and household names in the payoff (GitHub warning banner, GCC, Rust, and a twist: Java's team called it the editors' problem). **DolphinAttack** is the natural part 2 to Light Commands ("things your devices hear that you can't"), with the most quotable hook so far ("a sound no human can hear made Siri start a FaceTime call"), brand names viewers own (Siri, Alexa, Google Now, Cortana, an Audi) and a satisfying twist: the microphone's own flaw unpacks the hidden voice before the safety filter. Skipped: Raccoon (too hard for 80 s), SSID Confusion and BLUFFS (their papers are still blocked from this session). Both picks are now under "Backlog" in BRIEF.md.
+
+## 1. Trojan Source (CVE-2021-42574)
+- **Title:** This Code Looks Safe. The Computer Runs Something Else. 👁️
+- **Length:** 76.5 s
+- **Hook:** "This code looks safe to every human who reads it. But the computer runs something else."
+- **Summary:** To mix English with right-to-left languages like Arabic and Hebrew, text can carry invisible marks that flip the display order. Twist: your screen obeys them, but the compiler (the program that turns code into an app) ignores them and reads the letters in their real order. Hide the marks inside a comment (a note the compiler skips) and real code can look like a comment, and a comment like code. Paper demo: a program looks like it takes 50 from Alice's 100, but a hidden "return" quits early, so she still has 100. Worked in 12 languages (C, C++, Java, Python, Rust, Go and six more); the marks survive copy and paste. 19 companies warned before going public; GitHub now warns, GCC and Rust flag it; Java's team called it a problem for code editors. Fix: turn the warnings on, fail the build on hidden direction marks, look closer if the cursor jumps oddly.
+- **Files:** `videos/2026-12-13-trojan-source/video.mp4`, `videos/2026-12-13-trojan-source/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, peak −2.4 dBFS; every frame (1 per second) reviewed over 2 renders, plus the full-size cover. Fixed: edge-to-edge hook headline, chip pins touching the "COMPILER" label, numbers nearly touching their box. Minor: the "comment" screen is text-dense for ~4 s.
+- **Unsure about:** (a) The `/* note */ check_admin();` card is my simplified illustration of the paper's commenting-out technique, labelled "simplified illustration" on screen; the Alice demo follows the paper's own Python example. (b) "GitHub now warns, GCC and Rust flag it" is the paper's §7.10 (2023); I didn't check today's behaviour of each tool. (c) The paper found no confirmed malicious use in the wild, so the video claims none. (d) Cover says "CODE THAT LIES": catchy but, I think, fair, since the displayed code really differs from what runs.
+
+## 2. DolphinAttack (inaudible voice commands)
+- **Title:** Siri Obeyed a Sound No Human Can Hear 🐬
+- **Length:** 69.3 s
+- **Hook:** "A sound no human can hear... made Siri start a FaceTime call."
+- **Summary:** Human hearing tops out around 20,000 vibrations a second; anything higher is ultrasound. Microphones are built for voices and a filter deletes anything too high, so ultrasound should be harmless. Twist: hide a voice inside an ultrasound wave (its loudness follows the voice) and you still hear nothing, but microphones aren't perfect copiers: they bend the signal a little (nonlinearity), which unpacks the hidden voice inside the microphone, before the filter, and the voice is low enough to pass through. In 2017 it worked on Siri, Google Now, Alexa, Cortana and more across 16 devices, from up to 175 cm, and even controlled an Audi's navigation. Fixes: microphones that ignore ultrasound (some already resisted), cancelling the hidden voice, and software that spots the fake.
+- **Files:** `videos/2026-12-13-dolphinattack/video.mp4`, `videos/2026-12-13-dolphinattack/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS (after the renderer caught three over-wide signs); 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, peak −3.5 dBFS; every frame (1 per second) reviewed over 2 renders, plus the full-size cover. Fixed: edge-to-edge hook headline, two touching labels, an ear icon covering text, ~1.5 s of empty wave panel. Minor: ~3 s of empty lower half on the "mic unpacks it" panel before the filter appears.
+- **Unsure about:** (a) Results are from 2017 hardware; the paper has no disclosure section, so the video makes no claim about today's devices or vendor fixes. (b) "Up to 175 cm" is the paper's best case (an iPhone 4s; 165 cm on an Echo); most devices needed much closer range, which the voice doesn't say. (c) The "fake vs real" software test was tiny (14 test clips); the voice says "in a small test". (d) The description links to Light Commands; drop that line if DolphinAttack is posted first.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither depicts real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Post Light Commands and DolphinAttack back to back as a mini-series.** Same 16:00 IST weekday slot on consecutive days, titles sharing a frame (e.g. "Your Smart Speaker Hears Things You Can't, Part 1/2 and 2/2"), and a pinned comment on each linking the other. Series give viewers a reason to subscribe for the next part, and GhostTouch (new candidate 20, fake touches through the air) can be part 3.
+2. **Aim Trojan Source at developers with a comment prompt and an end-screen-style question.** Developer audiences comment heavily. Pin: "Would your code review catch this? Yes / No". It invites quick replies (an early-engagement signal) and the topic is shareable in dev communities, which can bring in subscribers outside the usual security crowd.
+
+## Notes
+- 19 finished Shorts are now waiting for review (WorstFit, Psychic Signatures, Dotless i, KeyTrap, TunnelVision, Hertzbleed, Terrapin, BlastRADIUS, SMTP smuggling, PKfail, ALPACA, FragAttacks, GoFetch, Loop DoS, TikTag, forbidden attack, Light Commands, Trojan Source, DolphinAttack).
+- New candidates added to BRIEF.md: 20 GhostTouch (USENIX Security 2022, abstract readable on usenix.org) and 21 LogoFAIL (CVE-2023-40238, CVE record read). With Raccoon, SSID Confusion and BLUFFS, 5 candidates remain.
+- Sources reachable this run: arxiv.org (both full PDFs), usenix.org (GhostTouch page), raw.githubusercontent.com (CVE records). Blocked: ndss-symposium.org, pacmanattack.com.
+- Renderer: built from the 2026-12-12 Light Commands render.py (itself from the Partitioning Oracle template) with all QA checks unchanged; only the docstring, LINES, pronunciations, word cues, expressions, the overlay timeline and the cover changed. New helpers: eye, dashed "mark" box and code card (Trojan Source); modulated wave and ear (DolphinAttack).
+
+---
+
+# Earlier batch: 2026-12-12 (forbidden attack, Light Commands), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
