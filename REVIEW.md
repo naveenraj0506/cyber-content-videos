@@ -1,4 +1,43 @@
-# Review batch: 2026-12-13
+# Review batch: 2026-12-14
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** **GhostTouch** was the strongest remaining candidate: the hook needs no explaining ("nobody touched this phone, but it answered a call"), the analogy is simple (your screen is a grid of wires that feels the dip a finger makes; a timed radio burst fakes that dip), it names phones viewers own (iPhone 12, Galaxy, Pixel-era Nexus), and it's part 3 of the "things your devices sense that you can't" run after Light Commands and DolphinAttack. I read the full USENIX paper from usenix.org. For the second slot, LogoFAIL (the other new candidate) had to be skipped: every advisory and write-up beyond the CVE records was blocked here, so "runs before the OS" couldn't be sourced. Raccoon is too hard for 80 s, and SSID Confusion and BLUFFS still depend on blocked papers. So I picked a new topic instead: **Synesthesia** (IEEE S&P 2019, full paper on arXiv). It has a privacy hook everyone relates to ("your screen leaks what's on it, and your video call can carry it"), a twist (the leak is a sound from the screen's power parts, not light), household names (Google Hangouts, Google Home, Amazon Echo), and clear numbers (97 websites, ~9 in 10 via a phone mic). Both picks are under "Backlog" in BRIEF.md.
+
+## 1. GhostTouch (fake touches without a finger)
+- **Title:** Nobody Touched This Phone. It Answered a Call Anyway 👻
+- **Length:** 70.6 s
+- **Hook:** "Nobody touched this phone... but it just answered a call."
+- **Summary:** Faulty chargers and fluorescent lights have already made touchscreens tap on their own. A touchscreen is a grid of invisible wires that checks one row at a time; a finger soaks up a little charge, and that dip is a tap. Twist: a burst of electromagnetic interference from an antenna can cause the same dip, and firing it just as the phone checks one row puts a fake tap right there; shift the timing each round and the tap becomes a swipe. GhostTouch (USENIX Security 2022): picture an antenna under a café table and a phone face down on top; it worked on 9 of 11 phone models from up to 4 cm, answered a call in 10 of 10 tests, and typed a PIN the attacker already knew. Fixes: shielding (the iPhone 12 already resisted), rejecting taps too brief to be human, asking for a fingerprint before risky actions.
+- **Files:** `videos/2026-12-14-ghosttouch/video.mp4`, `videos/2026-12-14-ghosttouch/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.2 LUFS, peak −1.9 dBFS; every frame (1 per second) reviewed over 5 renders, plus the full-size cover. Fixed: a label touching the panel edge, an empty half-panel, a label colliding with the scan arrow, and the café-table picture's overlapping "hidden antenna" label. Minor: the right half of the EMI screen shows only the antenna for ~4 s before the burst.
+- **Unsure about:** (a) The café table is the paper's threat model; its lab tests held the antenna about 5 mm over the screen (40 mm max), so the video says "picture" and gives "up to 4 cm". (b) "Worked on nine of eleven" follows Table 2 ("nine phones are vulnerable"); on 3 of the 9 the taps weren't always precise. (c) The PIN demo assumes the attacker already knows the PIN, which the voice says. (d) No disclosure section and no in-the-wild use, so no claims about today's phones. (e) The "self-tapping from chargers and fluorescent lights" line is the paper's own statement citing user reports.
+
+## 2. Synesthesia (screens leak their content through sound)
+- **Title:** Your Screen Leaks What's On It... Through Sound 🔊
+- **Length:** 78.8 s
+- **Hook:** "Your screen is whispering what's on it... and a video call can carry that whisper to the other side."
+- **Summary:** A screen redraws its picture row by row about 60 times a second (the refresh). Bright and dark rows use different power, and the researchers think parts in the power supply vibrate with that load, making a faint, high-pitched whine. Twist: people barely hear it, but microphones do (a side channel): webcams, phones on the desk, smart speakers. An AI trained on a screen's sound told which of 97 websites was open ~9 times in 10 through a phone mic, told whether someone on a Hangouts call was on the call or browsing, picked out on-screen keyboard presses, and Google Home and Echo recordings caught the whine too. Fixes: quieter parts, masking noise, fonts whose letters sound alike. Limits: huge text for reading text, and an AI trained on a matching screen.
+- **Files:** `videos/2026-12-14-synesthesia/video.mp4`, `videos/2026-12-14-synesthesia/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS (after the renderer caught two over-wide signs and cover text too close to the sides); 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo; −14.1 LUFS, peak −2.4 dBFS; every frame (1 per second) reviewed over 2 renders, plus the full-size cover. Fixed: edge-to-edge hook headline, two near-edge signs, a label touching the panel edge, ~5 s of empty lower panel.
+- **Unsure about:** (a) The power-supply explanation is the authors' conjecture; the voice says "the researchers think". (b) The Hangouts result (99.4%) was trained on the same screen; on another screen of the same model it was ~10%. The voice's closing "the AI works best trained on a matching screen" covers this, but the Hangouts line itself doesn't repeat the caveat. (c) Results are from 2018–19 screens and Hangouts; the paper has no disclosure section, so no claims about today's products. (d) Cover says "YOUR SCREEN IS TALKING" with "it hums what it shows" underneath: catchy and, I think, fair, but tell me if it reads as overclaiming.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither depicts real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Make "Your devices sense things you can't" a named 3-part series and a playlist.** Light Commands (part 1), DolphinAttack (part 2), GhostTouch (part 3), with "Part N/3" in the on-screen pinned comment and a Shorts playlist of the same name linked from the channel page. Series playlists give a viewer who liked one a direct path to binge the rest, which lifts session watch time, and a "Part 3" title prompts people to go back and watch 1 and 2.
+2. **Use a question pin to drive comments on Synesthesia.** Pin: "Do you keep your phone next to your monitor? 👀". Privacy topics get quick personal replies, and early comments are a strong engagement signal. Post it on a weekday at 16:00 IST, when video-call users are at their desks.
+
+## Notes
+- 21 finished Shorts are now waiting for review (WorstFit, Psychic Signatures, Dotless i, KeyTrap, TunnelVision, Hertzbleed, Terrapin, BlastRADIUS, SMTP smuggling, PKfail, ALPACA, FragAttacks, GoFetch, Loop DoS, TikTag, forbidden attack, Light Commands, Trojan Source, DolphinAttack, GhostTouch, Synesthesia). At 2 a day, that's over 10 days of posts.
+- Candidates in BRIEF.md: 5 remain (Raccoon, SSID Confusion, BLUFFS, LogoFAIL, and new item 23 Pixnapping, CVE record read). LogoFAIL now has notes on which sources are readable. I also looked at Wi-Peep ("polite Wi-Fi" through-wall device tracking) but couldn't reach any primary source, so it isn't added.
+- Sources reachable this run: usenix.org (GhostTouch PDF, Raccoon PDF), arxiv.org (Synesthesia PDF), raw.githubusercontent.com (CVE records, BLUFFS repo README). Blocked: binarly.io, insyde.com, kb.cert.org, support.lenovo.com, ami.com and its advisory host, phoenixtech.com, security.netapp.com, dl.acm.org, francozappa.github.io, papers.mathyvanhoef.com, bluetooth.com, uefi.org, learn.microsoft.com, i.blackhat.com, export.arxiv.org, experts.illinois.edu, pages.cs.wisc.edu.
+- Renderer: both built from the 2026-12-13 DolphinAttack render.py (itself from the Partitioning Oracle template) with all QA checks unchanged; only the docstring, LINES, pronunciations, boom cues, expressions, the overlay timeline and the cover changed. New helpers: phone touch grid, antenna, burst arcs, lamp, charger, café table (GhostTouch); striped monitor, microphone, webcam, phone icon (Synesthesia).
+
+---
+
+# Earlier batch: 2026-12-13 (Trojan Source, DolphinAttack), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
