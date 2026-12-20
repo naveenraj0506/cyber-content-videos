@@ -1,4 +1,42 @@
-# Review batch: 2026-12-19
+# Review batch: 2026-12-20
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** none of the 6 older candidates can be sourced from this session (their papers and advisories are still blocked), and files.usenix.org (where most usenix.org PDFs redirect) is blocked too. So I picked two new hidden gems whose full peer-reviewed papers did load (arXiv, and a direct usenix.org PDF) and read both end to end. **PowerSpy** has a strong "wait, what?" hook that speaks to every phone owner ("your battery data gave away where you drove"), a clear everyday analogy (the phone has to "shout" to a far-away cell tower, and shouting burns power), simple numbers (85% vs 13% guessing) and an honest catch (you have to be moving). **Skill squatting** is a change of pace from eight side-channel videos in a row: everyone has had a voice assistant mishear them, the examples are instantly clear (say "Coal", it opens "Call"), it has a twist (it can target an accent or gender) and a real-world payoff (the "Phish Geek" fan who got fish facts). Both are under "Backlog" in BRIEF.md (new items 35 and 36).
+
+## 1. PowerSpy (a phone's power meter gives away where it drove)
+- **Title:** Researchers Tracked Phones Using Only Battery Data 🔋
+- **Length:** 76.8 s
+- **Hook:** "Your phone's battery data can give away where you drove. Researchers proved it, with no GPS at all."
+- **Summary:** Apps need permission for location, but in 2015 any Android app could read the phone's power meter (term 1) with no permission. The phone's radio uses more power when the cell signal is weak (far from the tower, or behind buildings), so every road leaves a pattern. Other apps make the reading noisy, but that noise doesn't depend on where you are, so a few minutes of driving is enough. A Stanford-led team (with Rafael, USENIX Security 2015) recorded roads in advance as a power profile (term 2, "like a fingerprint") and matched the phone to the closest one: the right route out of 8 about 85% of the time (guessing 13%); in central Haifa, routes stitched from short street segments found the final street up to 80% of the time (random about 20%). Real-world reach: over a hundred Play Store apps read that meter back then. The catch: you must be moving, on roads they measured. Fix: treat power data like location (ask permission); blurring the numbers doesn't help.
+- **Files:** `videos/2026-12-20-powerspy/video.mp4`, `videos/2026-12-20-powerspy/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, true peak −1.2 dBFS; every frame (1 per second) of a pre-render and of the final video reviewed, plus full-size spot frames and the cover. Fixed: an over-wide sign (caught by the renderer), the Haifa map's "start" label touching its footnote, and a 78.5 s first cut. Minor: the question sign shows for ~0.3 s as the diagram screen rises (7–8 s, 24–26 s); 64–77 s is signs over the rooftop scene.
+- **Unsure about:** (a) **This is a 2015 study on Android** (Nexus 4/5, HTC Desire). The source doesn't say whether Android later locked these power files, so the voice says "in twenty fifteen" and "back then"; the title is in the past tense. (b) The 80% Haifa result is the best phone; the others got 55–72%. The voice says "up to". (c) 76.8 s is just above the 60–75 s sweet spot. (d) "Stanford-led" is fair (4 of 5 authors at Stanford); the on-screen card says "Stanford + Rafael (Israel)".
+
+## 2. Skill squatting (a smart speaker mishears an app's name)
+- **Title:** Researchers Tricked Alexa Into Opening the Wrong App 🔊
+- **Length:** 75.8 s
+- **Hook:** "Ask your smart speaker for one app... and a stranger's app could answer instead. Researchers proved it."
+- **Summary:** Alexa apps are called skills (term 1) and open when you say their name. University of Illinois researchers (USENIX Security 2018) played it 11,460 recorded words: only 69% came back right. Twist: some mistakes repeat (coal → call, sell → cell, dime → time). Skill squatting (term 2): register the misheard name, and a request for the real skill opens yours. In a safe developer setup (never published), 25 of 27 fake skills got opened at least once; Coal → Call every time. Some mix-ups depend on accent or gender (Rip → Rap 98% for women in the test vs 67% overall). Real store: sound-alike pairs like Cat Facts / Cat Fax, and a fan of the band Phish complained a skill gave fish facts (probably not on purpose). Fix: check new skill names for sound-alikes, like domain registrars; disclosed to Amazon.
+- **Files:** `videos/2026-12-20-skill-squatting/video.mp4`, `videos/2026-12-20-skill-squatting/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, true peak −2.7 dBFS; every frame (1 per second) of a pre-render and of the final video reviewed, plus full-size spot frames and the cover. Fixed: the typosquatting footnote ran past the panel edges; a 78.5 s first cut. Minor: the question sign shows for ~0.3 s as the screen changes (6–7 s, 27 s); 53–76 s is signs over the rooftop scene.
+- **Unsure about:** (a) **The narration never says "Alexa"** on purpose, so the video can't wake viewers' Echo devices; the name is on screen, in the title and in the description. (b) **2018 data**; Amazon may have changed skill certification since (not covered by the source). The description says so. (c) The cover says "SAY 'COAL'... IT OPENS 'CALL'" in the present tense, with "TESTED: 25 OF 27 WORKED" under it; if you'd rather be stricter, "IT OPENED 'CALL'" is a one-word change. (d) Brand names (Amazon, Alexa, Lyft, Phish) appear as plain text only, no logos. Gender is mentioned only as the paper's measured result; I think that's advertiser-safe.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Pair Shorts into "answer" posts.** Post PowerSpy at 16:00 and pin a comment: "Which other phone sensor do you think leaks your location? Answer tomorrow." The next day's Short (e.g. Lamphone or Synesthesia from the queue) answers it in its first comment. This gives viewers a reason to come back and to subscribe, and early comment replies help new Shorts get shown.
+2. **Use the voice-assistant angle for a second, safe hook.** Shorts with voice-assistant topics can be cross-posted with a pinned tip ("This video never says the wake word, so it won't trigger your speaker 😉"). It's a small, shareable detail that invites comments, and it shows care for viewers.
+
+## Notes
+- 33 finished Shorts are now waiting for review (31 from earlier batches plus these 2). At 2 a day that's over 2 weeks of posts. Approving a batch would help the channel more than more renders.
+- Candidates in BRIEF.md: 6 remain (Raccoon, SSID Confusion, BLUFFS, LogoFAIL, Pixnapping, video-based cryptanalysis), so no new research was required. All 6 are still blocked from this environment. Also blocked this run: files.usenix.org (so most usenix.org/system/files PDFs, e.g. Gyrophone and GSMem) and developer.mozilla.org. Allowing files.usenix.org in the environment's network policy would open up many more hidden gems.
+- Renderer: both built from the 2026-12-19 printer render.py (itself from the Partitioning Oracle template), with all QA checks unchanged. Changed: the docstring, LINES, pronunciations, boom cues, expressions, the overlay timeline and the cover. New drawings: phone, battery, map pin, cell tower, building, power traces, street grid (PowerSpy); smart speaker, speech bubble, skill tiles, 27-dot result grid (skill squatting).
+
+---
+
+# Earlier batch: 2026-12-19 (printer acoustics, keyboard radio), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
