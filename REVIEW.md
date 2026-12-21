@@ -32,7 +32,6 @@ Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visu
 ## Notes
 - 35 finished Shorts are now waiting for review (33 from earlier batches plus these 2). At 2 a day that's well over 2 weeks of posts. Approving a batch would help the channel more than more renders.
 - Candidates in BRIEF.md: 8 now (the 6 blocked ones plus 2 new ones I could read from arXiv: AquaSonic, an S&P 2024 sequel to the hard-drive Short, and Fansmitter). Allowing files.usenix.org, ndss-symposium.org and university hosts in the environment's network policy would open up many more hidden gems.
-- The last run's push (2026-12-20, PowerSpy and skill squatting) only reached the `claude/kind-shannon-xmxilj` branch, not `main`; this run's push to main includes that commit too.
 - Renderer: both built from the 2026-12-20 PowerSpy render.py (itself from the Partitioning Oracle template), with all QA checks unchanged. Changed: the docstring, LINES, pronunciations, boom cues, expressions, the overlay timeline and the cover (with a check that skips Rio's blink frame). New drawings: hard drive (top view), tracks and head, swing, resonance curve, music note, monitor, CCTV camera (song); stop sign with stickers, speed-limit sign, camera, "AI" box, pixel grid, car, microwave (stop sign).
 
 ---
