@@ -1,4 +1,43 @@
-# Review batch: 2026-12-20
+# Review batch: 2026-12-21
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** the 6 older candidates are still blocked from this session (their papers or advisories won't load; only arXiv, legacy usenix.org pages and GitHub do), so I picked two new hidden gems whose full sources loaded and read them end to end. **The hard-drive Short** has the strongest hook in the queue: "a song can crash certain laptops, and it has an official bug number" (CVE-2022-38392, the Rhythm Nation laptop crash). That's a real, verifiable incident. It opens a loop ("which song?") that pays off at the end, and the physics has a simple analogy (pushing a swing at the right moment). The Princeton paper gives clear numbers (4 of 4 drives halted, a CCTV recorder's "Disk lost!", a Windows blue screen). **The stop-sign Short** brings in AI, a topic with very wide appeal. It has an instantly visual hook (STOP → "Speed Limit 45"), two plain terms, a fun twist (a microwave read as "phone") and an honest catch (no real car was tested). It also breaks up the long run of side-channel videos. Both are under "Backlog" in BRIEF.md (new items 37 and 38).
+
+## 1. A song that crashes hard drives (acoustic resonance + CVE-2022-38392)
+- **Title:** This Song Can Crash Certain Laptops. It Has a CVE. 🎵
+- **Length:** 76.3 s
+- **Hook:** "A song can crash certain laptops... and it has an official security bug number."
+- **Summary:** A spinning hard drive's read head (term 1) hovers just above disks turning 5,400–7,200 times a minute, and data is packed so tightly that a nudge makes it miss. Everything has a resonance (term 2), like pushing a swing at the right moment. Princeton researchers (arXiv 2017) played one steady tone from a speaker: at each drive's own notes the platters wobbled and reading and writing stopped completely on all 4 drives tested, from up to 71 cm. A CCTV recorder showed "Disk lost!" after ~4 minutes and lost that footage; a desktop PC blue-screened (Windows) or froze (Ubuntu). Payoff: CVE-2022-38392 (2022), certain 5400 rpm laptop drives from ~2005 crash from the audio of Janet Jackson's "Rhythm Nation" video. Fix: steadier head control; ultrasound didn't work.
+- **Files:** `videos/2026-12-21-song-crashes-hard-drives/video.mp4`, `videos/2026-12-21-song-crashes-hard-drives/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, true peak −2.5 dBFS; every frame (1 per second) of a pre-render and of the final video reviewed, plus full-size spot frames and the cover. Fixed: the CVE number shown twice on one screen, a "never touches" label that overclaimed, a music note touching text, Rio mid-blink on the cover, and a 78.4 s first cut. Minor: question signs show ~0.3 s while the diagram screen rises; 67–76 s is signs over the rooftop scene.
+- **Unsure about:** (a) **The song and the Princeton study are two separate sources.** The CVE record says only "resonant-frequency attack with the audio signal from the Rhythm Nation music video"; its own references (a Microsoft developer blog and Seagate's page) were blocked here, so the video doesn't explain *how* that song did it beyond the shared physics. (b) "Janet Jackson" isn't in the CVE text (it names the music video); she is that song's artist. (c) The Princeton arXiv copy names no peer-reviewed venue. (d) The title says "certain laptops" and "can"; the CVE is about ~2005-era 5400 rpm drives. If you want it stricter: "This Song Crashed Some Old Laptops. It Has a CVE." (e) 76.3 s, just above the sweet spot.
+
+## 2. Stickers that fool a stop-sign AI (robust physical adversarial examples)
+- **Title:** Stickers Made an AI Read a Stop Sign as Speed Limit 45 🛑
+- **Length:** 76.1 s
+- **Hook:** "A few stickers made an AI read a stop sign as speed limit forty-five."
+- **Summary:** An image classifier (term 1) looks at a picture and picks a label; it reacts to pixel patterns, not meaning. A team from Michigan, Washington and Berkeley (plus Stony Brook and Samsung Research; CVPR 2018) computed where to add marks so the trick works near, far and at an angle: an adversarial example (term 2). Printed as black-and-white stickers that look like graffiti on a real stop sign: "Speed Limit 45" in 100% of lab shots (5–40 ft) and in 84.8% of frames filmed from a moving car. One sticker made Inception-v3 call a microwave a phone (90%). Catch: they attacked sign readers they built themselves, with full knowledge of them; no real car was tested. Lesson: distance and angle won't protect an AI.
+- **Files:** `videos/2026-12-21-stop-sign-stickers/video.mp4`, `videos/2026-12-21-stop-sign-stickers/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, true peak −0.4 dBFS; every frame (1 per second) of a pre-render and of the final video reviewed, plus full-size spot frames and the cover. Fixed: the cover rounded 84.8% up to 85% (now exact), and a 78.2 s first cut. Minor: question signs show ~0.3 s while the screen rises; 61–76 s is signs over the rooftop scene.
+- **Unsure about:** (a) **No real-world incident exists** in the source, and I didn't invent one; the paper's own drive-by test is the payoff, and the video says plainly that no real car was tested. (b) "Hidden gem" is borderline: well known in AI-security circles, much less so to general viewers. (c) True peak is −0.4 dBFS, hotter than usual but inside the brief's loudness spec. (d) The sticker layout in the drawings is illustrative, not the paper's exact pattern. (e) Advertiser safety: it explains the mechanism and limits; no optimisation details or recipe.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. No part of "Rhythm Nation" is played (only named). This is noted in each script.md.
+
+## Growth ideas
+1. **Lead the approval queue with the song Short.** It has the most shareable hook so far ("a song has a CVE"), and that kind of hook travels well beyond security viewers. Post it in a weekday 16:00 slot and pin the comment "Guess the song before the end 🎵". That rewards watching to the end, and early guesses in the comments help the Short get shown more.
+2. **Start an "AI fails" sub-series.** The stop-sign Short is the channel's first AI-security topic. The queue already has related voice-assistant videos (DolphinAttack, Light Commands, skill squatting). Group them in a playlist called "Fooling the Machines" and add "| Fooling the Machines #N" to the end of titles. AI topics are searched a lot, and a named series gives viewers a reason to subscribe.
+
+## Notes
+- 35 finished Shorts are now waiting for review (33 from earlier batches plus these 2). At 2 a day that's well over 2 weeks of posts. Approving a batch would help the channel more than more renders.
+- Candidates in BRIEF.md: 8 now (the 6 blocked ones plus 2 new ones I could read from arXiv: AquaSonic, an S&P 2024 sequel to the hard-drive Short, and Fansmitter). Allowing files.usenix.org, ndss-symposium.org and university hosts in the environment's network policy would open up many more hidden gems.
+- The last run's push (2026-12-20, PowerSpy and skill squatting) only reached the `claude/kind-shannon-xmxilj` branch, not `main`; this run's push to main includes that commit too.
+- Renderer: both built from the 2026-12-20 PowerSpy render.py (itself from the Partitioning Oracle template), with all QA checks unchanged. Changed: the docstring, LINES, pronunciations, boom cues, expressions, the overlay timeline and the cover (with a check that skips Rio's blink frame). New drawings: hard drive (top view), tracks and head, swing, resonance curve, music note, monitor, CCTV camera (song); stop sign with stickers, speed-limit sign, camera, "AI" box, pixel grid, car, microwave (stop sign).
+
+---
+
+# Earlier batch: 2026-12-20 (PowerSpy, skill squatting), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
