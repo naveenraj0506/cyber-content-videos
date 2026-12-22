@@ -1,4 +1,42 @@
-# Review batch: 2026-12-21
+# Review batch: 2026-12-22
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both come from recent, peer-reviewed USENIX Security papers that loaded from this session, and both start from something viewers already use. **The wireless-charger Short** has an instant "wait, mine?" hook, a simple picture (electricity that wobbles like a voice), a clear result (9 of 9 chargers) and a twist that keeps escalating (whispers, then an 82°C phone, then a burst key fob). **The AI Short** covers the most searched tech topic there is, but a corner most people haven't heard of. It has the clearest analogy in the queue (a recipe with a made-up flour brand that a crook then puts on the shelf) and a real test as its payoff. It also follows yesterday's stop-sign AI Short. The two older arXiv candidates (AquaSonic, Fansmitter) are weaker hooks: one repeats yesterday's hard-drive topic, the other needs "air-gapped" explained first. Both picks are under "Backlog" in BRIEF.md (new items 41 and 42).
+
+## 1. A wireless charger that whispers to your phone (VoltSchemer)
+- **Title:** Researchers Made Wireless Chargers Secretly Command Phones 🔌
+- **Length:** 76.7 s
+- **Hook:** "Your wireless charger could give your phone secret voice commands... and you wouldn't hear a thing."
+- **Summary:** A charging pad makes a magnetic field, and the phone and pad also chat through it in Qi (term 1). There's no cable to the phone, but the pad has its own. University of Florida researchers (USENIX Security 2024) hid a gadget disguised as a normal power port that adds voltage noise (term 2), which passes into the field. Twist: noise shaped like a voice is picked up by the phone's microphone circuit, and Siri and Google Assistant obeyed. All 9 chargers tested were vulnerable. Fake Qi messages made the pad ignore "stop" (one test phone reached 82°C) and heat metal (a key fob burst). Reality check: lab only, and someone must tamper with the plug. Fix: chargers that filter the noise.
+- **Files:** `videos/2026-12-22-wireless-charger-whispers/video.mp4`, `videos/2026-12-22-wireless-charger-whispers/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −1.2 dBFS; every frame (1 per second) of a preview and of the final video reviewed, plus full-size spot frames and the cover. Fixed: cover text too close to the sides (caught by the renderer); the "wobbles too" label touched the pad; "9 of 9" and key fob captions made exact; "Siri" removed from the narration. Minor: question signs show ~0.3 s while the diagram screen rises, same as earlier videos; the last ~12 s is signs over the rooftop scene; 76.7 s is just above the 60–75 s sweet spot. The audio was measured but not listened to.
+- **Unsure about:** (a) **No real-world attack exists** in the source and I didn't invent one; the lab demo and the public places where pads are used are the payoff. (b) The voice commands were recordings of the phone owner's voice, which an attacker would need. That's on screen and in the description, but not spoken. (c) Results varied by charger: 82°C was the most powerful one, and the key fob was damaged on 5 of 9 (shown on screen). (d) The paper says the key fob "detonated"; I used "burst open" to stay advertiser-friendly. (e) The narration leaves out "Siri" so it can't wake viewers' phones.
+
+## 2. AI recommends software that doesn't exist (package hallucination)
+- **Title:** AI Keeps Inventing Fake Software. Hackers Can Make It Real 🤖
+- **Length:** 70.5 s
+- **Hook:** "AI recommends software that doesn't exist... and a stranger can make it real."
+- **Summary:** An AI recipe lists a flour brand it made up; a crook then prints that name on a bag and puts it on the shelf. Coding works the same way: programmers use ready-made packages (term 1) that anyone can upload, and AI sometimes invents a package name, a hallucination (term 2). Researchers (Texas, Oklahoma, Virginia Tech; USENIX Security 2025) tested 16 models: 19.7% of 2.23 million suggestions didn't exist. Twist: it isn't random; 43% of the made-up names came back 10 times out of 10. Payoff: a security researcher uploaded a package under an AI-invented name, people downloaded it, and it ended up inside other projects. Advice: "it exists" isn't proof; check who made it and prefer well-known packages.
+- **Files:** `videos/2026-12-22-ai-fake-packages/video.mp4`, `videos/2026-12-22-ai-fake-packages/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −1.6 dBFS; every frame (1 per second) of a preview and of the final video reviewed, plus full-size spot frames and the cover. Fixed: chart labels ran into the bars and then touched the panel edge; "?" was hard to read on the package cubes; a half-empty screen in the "tried" scene; "installed" changed to "downloaded" to match the source; tight cover badge. Minor: question signs show ~0.3 s while the diagram screen rises (14–15 s), same as earlier videos; the last ~10 s is signs over the rooftop scene. The audio was measured but not listened to.
+- **Unsure about:** (a) **The models are from early 2024 or before**, so today's may do better. That's on screen and in the description, but the title is in the present tense. A stricter title: "AI Kept Inventing Fake Software. Hackers Could Make It Real". (b) The upload test comes from the paper's description of someone else's work; the original blog post was blocked here. (c) The 43% comes from four of the models, on Python only; 39% of the names never came back (in the description, not spoken). (d) Developers may know this as "slopsquatting"; general viewers mostly won't. (e) "Hackers Can" describes a risk; no criminal use is claimed.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Post the AI Short and the stop-sign Short on consecutive days** as the first two entries of the "Fooling the Machines" playlist, and use YouTube's "Related video" link on each Short to point to the other. That turns one AI viewer into two views.
+2. **Pin a question on the charger Short:** "Do you use public charging pads? Yes or never again?" It's quick to answer, so more viewers are likely to comment.
+
+## Notes
+- 37 finished Shorts are now waiting for review (35 from earlier batches plus these 2). That's over 2 weeks of posts at 2 a day, so approving a batch would help the channel more than new renders.
+- Candidates in BRIEF.md: 10 now. New: glasses that leak your screen on video calls (IEEE S&P 2023) and AI-made "master key" fingerprints (IEEE 2018). The Raccoon paper, blocked before, now loads.
+- Renderer: both are built from the 2026-12-21 hard-drive render.py, with all QA checks unchanged. Changed: the docstring, LINES, pronunciations, boom cues, expressions, the overlay timeline and the cover. New drawings: charging pad, flat phone, magnetic field, power port, key fob, thermometer (charger); flour bags, package cubes, recipe (AI).
+
+---
+
+# Earlier batch: 2026-12-21 (song that crashes hard drives, stop-sign stickers), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
