@@ -1,4 +1,42 @@
-# Review batch: 2026-12-22
+# Review batch: 2026-12-23
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both start from something nearly everyone has, both sources loaded, and both have an analogy a beginner gets at once. **The glasses Short** speaks to anyone who wears glasses and takes video calls, has a strong picture (your screen inside your own lenses), a twist (they don't need to read anything) and a fix people can use today (a lamp). **The fingerprint Short** pairs AI with a phone feature people trust, uses a master key as its analogy, and ends on a real bug with an official number (CVE-2019-17668, Samsung Galaxy S10 and Note10). The other candidates were weaker or still need their papers read: AquaSonic repeats the hard-drive topic, Fansmitter needs "air-gapped" explained, and several older ones were blocked in earlier runs. Both picks are under "Backlog" in BRIEF.md (items 43 and 44).
+
+## 1. Glasses that leak your screen on video calls (webcam peeking)
+- **Title:** Your Glasses Can Leak Your Screen on Video Calls 👓
+- **Length:** 71.3 s
+- **Hook:** "Your glasses could be leaking your screen on video calls... to everyone watching."
+- **Summary:** A window at night becomes a mirror, and lenses do the same with a bright screen. The webcam films the reflection and sends it to the whole call: webcam peeking (term 1). One frame is a mess, but combining eight fills in gaps: super resolution (term 2). In the lab (Michigan and Zhejiang, IEEE S&P 2023), 1 cm letters were read over 75% of the time with a 720p webcam. Rio's small emails are safe. Twist: no reading needed; from a list of 100 popular sites, the right one was picked up to 94% of the time. Catch: 2 of 10 volunteers leaked nothing. 4K webcams are predicted to reveal more. Fix: a lamp on your face, or a filter that covers your glasses.
+- **Files:** `videos/2026-12-23-glasses-leak-screen/video.mp4`, `videos/2026-12-23-glasses-leak-screen/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −1.7 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **No real-world attack exists** in the source and I didn't invent one; the volunteer study is the payoff. (b) "Up to 94%" is the paper's own headline figure for its best result. Its chart shows most volunteers lower, and lower again over Zoom than in local recordings (about 30% to 90% for those with a usable reflection). (c) The 75% figure is for single capital letters in best-case lab light. (d) The study is from 2023 and used 720p webcams.
+
+## 2. AI made a master-key fingerprint (DeepMasterPrints)
+- **Title:** AI Made a Fingerprint That Matches 1 in 5 People 🔑
+- **Length:** 75.0 s
+- **Hook:** "AI made a fake fingerprint that matched one in five people... and it isn't a copy of anyone's."
+- **Summary:** A phone's sensor sees only a piece of your finger, so it saves several pieces and accepts a match with any one. A print that matches many people is a MasterPrint (term 1), like a master key. New York University and Michigan State researchers (IEEE BTAS 2018) used two competing AIs to draw prints, then three days of "evolution" to keep the best matchers. Twist: with the software set to a 0.1% false match rate (term 2), the best print matched 22.5% of people. Reality check: software and images, not phones, and about 1% at the strictest setting. Payoff: CVE-2019-17668, when a screen protector could let the wrong finger unlock some Galaxy phones. Fix: sensors that see more, updates, a strong passcode.
+- **Files:** `videos/2026-12-23-ai-master-fingerprint/video.mp4`, `videos/2026-12-23-ai-master-fingerprint/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −2.4 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **The title needs its context:** 1 in 5 is for one commercial matching program at one setting, in 2018. The cover says "in a lab test of matching software" and the video says it wasn't tested on phones. A stricter title: "AI Made a Fingerprint That Fooled Software for 1 in 5 People". (b) Two other matching programs gave 0.83% to 23.06% at the same setting (in the description, not spoken). (c) **The Samsung bug is a separate problem**, labelled "a different bug, not this AI trick" on screen. Only the CVE text was used; Samsung's own statement was blocked here. (d) The "strong passcode" advice is mine, not the paper's.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people, real fingerprints or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Post the glasses Short on a weekday at 10:00**, when people are heading into calls, and pin the comment "Check your own reflection on your next call. What can you see?" It gives viewers something to try and a reason to share it with coworkers.
+2. **Group a "Your Phone's Lock" playlist:** this fingerprint Short, the smudge attack Short (unlock patterns) and, if it gets made, SonarSnoop. Three Shorts on one everyday habit give a viewer an obvious next video.
+
+## Notes
+- **39 finished Shorts are now waiting for review** (37 from earlier batches plus these 2). At 2 a day that's over 2 weeks of posts, so approving a batch would help the channel more than new renders.
+- Candidates in BRIEF.md: 10. New: Mic-E-Mouse (a computer mouse that can pick up speech, ACSAC 2025) and SonarSnoop (a phone's speaker and microphone used as sonar to narrow down an unlock pattern).
+- Renderer: both are built from the 2026-12-22 wireless-charger render.py, with all QA checks unchanged. Changed: the docstring, LINES, pronunciations, boom cues, expressions, the overlay timeline and the cover. New drawings: glasses, web pages, noisy letters (glasses); fingerprints, sensor pieces, master key (fingerprint).
+
+---
+
+# Earlier batch: 2026-12-22 (wireless charger, AI fake packages), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 

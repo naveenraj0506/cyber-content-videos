@@ -52,7 +52,13 @@ On-screen facts: 12 pieces per finger in the study (§3.2); 22.5% shown as "like
 The narration is synthetic (Kokoro TTS voices) and the visuals are generated in code. Nothing shows a real person or real event footage, so YouTube's "altered or synthetic content" label isn't strictly required, but set **"Altered content: Yes"** at upload anyway to be safe, since both voices are AI. Music and sound effects are generated in code. No logos or third-party images.
 
 ## QA results (v1)
-@@QA@@
+- Pre-render checks (render.py): PASS. Safe zone, captions fit, no flicker, no empty screens, hook word ("fingerprint") within 1.5 s, end tail 1.4 s or less, under 90 s.
+- ffprobe: 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; 75.0 s.
+- Loudness (ffmpeg ebur128): −14.1 LUFS integrated, peak −2.4 dBFS.
+- Cover: 1080×1920; text inside the centre 4:5 crop and away from the sides (checked by render.py); reviewed.
+- Reviewed one frame per second of a preview and of the final video, on contact sheets. Fixed: the 22.5% result appeared before it was spoken; the screen protector was drawn off the phone; the key touched its arrow; "match" labels touched the people; a hook label touched the fingerprint (re-rendered).
+- Remaining minor points: signs show ~0.3 s while the diagram screen rises or drops, same as earlier videos; the last ~10 s is signs over the rooftop scene.
+- Not checked: nobody has listened to the audio; this session can only measure it.
 
 ## YouTube metadata
 - **Title:** AI Made a Fingerprint That Matches 1 in 5 People 🔑
