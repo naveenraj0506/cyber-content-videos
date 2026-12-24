@@ -1,4 +1,41 @@
-# Review batch: 2026-12-23
+# Review batch: 2026-12-24
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both are about things people use every day, both papers loaded in full, and both have an analogy a beginner gets at once. **The WhatsApp Short** has the biggest audience of any topic so far, a huge number in the first second, a hotel-desk analogy, a real disclosure with a confirmed fix, and a setting viewers can change today. It was newly researched this run. **The mouse Short** has a hook people will want to argue with, a strong picture (a camera under your mouse), appeal to gamers and a cheap fix. The other candidates were weaker: SonarSnoop's venue is unconfirmed, AquaSonic repeats the hard-drive topic, and several older ones were blocked in earlier runs. Both picks are under "Backlog" in BRIEF.md (items 47 and 45).
+
+## 1. 3.5 billion WhatsApp accounts found by guessing (enumeration)
+- **Title:** They Found 3.5 Billion WhatsApp Accounts by Guessing 📱
+- **Length:** 72.3 s
+- **Hook:** "Three and a half billion WhatsApp accounts... found just by guessing phone numbers."
+- **Summary:** A hotel desk will tell you if one guest is staying there. Ask about every name and you have the guest list: enumeration (term 1). WhatsApp's front desk is contact lookup. A team from the University of Vienna and SBA Research (NDSS 2026) asked about 63 billion possible numbers. Twist: one server, five accounts, over 100 million numbers an hour, and no effective rate limit (term 2). Messages stayed private, but 57% of accounts had a public photo. Payoff: 58% of the numbers in the 2021 Facebook leak were still active on WhatsApp. The data was deleted and WhatsApp added limits. Fix: show your photo to contacts only.
+- **Files:** `videos/2026-12-24-whatsapp-guessing/video.mp4`, `videos/2026-12-24-whatsapp-guessing/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −1.9 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **Please check the menu path in your app before approving:** "Settings → Privacy → Profile photo → My contacts" is from general knowledge, not the paper. (b) It names a real company. The video says nobody broke in, messages stayed private and limits were added, but it doesn't quote WhatsApp's statement. (c) The paper mentions one short ban caused by the team's own error, so the video says "no real limit", not "never blocked". (d) The story had press coverage in late 2025, so some security viewers may know it.
+
+## 2. Some computer mice can hear you talk (Mic-E-Mouse)
+- **Title:** Some Computer Mice Can Hear You Talk 🖱️
+- **Length:** 73.9 s
+- **Hook:** "Some computer mice can hear you talk... no microphone needed."
+- **Summary:** An optical mouse has a tiny camera that photographs the desk to measure movement. Your voice shakes the desk a little, as loud music does to a table, and a very sensitive mouse sees that as movement: a side channel (the only term). The raw data is noise, but UC Irvine researchers (ACSAC 2025) cleaned it up with AI and got 62% of spoken digits right (guessing gets 10%). Twist: reading mouse movement needs no special permission; they hid their test in a block game. Reality check: a best-case lab setup, 20% at a quieter volume, and moving the mouse spoils it. Payoff: makers of 26 mice were warned. Fix: a soft mouse pad.
+- **Files:** `videos/2026-12-24-mouse-hears-you/video.mp4`, `videos/2026-12-24-mouse-hears-you/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −2.9 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **"Hear" is a strong word** for picking up part of loud speech in a lab. The video and cover both say it's a lab result. A stricter title: "Some Computer Mice Can Pick Up Your Voice". (b) The mouse sat on a thin sheet above a loudspeaker, not a real desk, and the video says so. (c) No real-world attack is known, and I didn't invent one. (d) The 10% guessing figure is my arithmetic, and "mostly gaming mice" is my reading of the paper's list. (e) The theme is close to the Lamphone Short, so don't post them back to back.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Post the WhatsApp Short first, on a weekday at 16:00**, the slot that peaks every day, with the pinned comment "Who can see your profile photo right now? Check and tell me." It gives viewers something to do, and people can forward it on WhatsApp itself.
+2. **Start a "Things That Listen" playlist:** the mouse Short, Lamphone, keyboard acoustics over Zoom and printer acoustics. End each description with a link to the next one, so one view can become several.
+
+## Notes
+- **41 finished Shorts are now waiting for review** (39 from earlier batches plus these 2). At 2 a day that's about 3 weeks of posts. Approving a batch would help the channel more than new renders.
+- Candidates in BRIEF.md: 10. New: nRootTag (turns someone's computer into a trackable "AirTag", USENIX Security 2025).
+
+---
+
+# Earlier batch: 2026-12-23 (glasses, AI master fingerprint), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
