@@ -1,4 +1,42 @@
-# Review batch: 2026-12-24
+# Review batch: 2026-12-25
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both papers loaded in full, and both start from something everyone knows. **The laptop Short** puts a famous product in the title, asks a question people want answered ("it has no GPS, so how?"), has a clear analogy (a lost dog's collar number), a surprising price ($2), a flight-tracking twist, and a flaw Apple confirmed. **The AI-voice Short** is on a topic many people worry about, has a funny picture (a drinking-straw throat), a moment where viewers say words out loud, an honest twist, and a reveal that Rio and Mina are AI voices too. It was newly researched this run. The other candidates were weaker: AquaSonic repeats the hard-drive topic, SonarSnoop's venue is unconfirmed, and several older ones have been blocked. Both picks are under "Backlog" in BRIEF.md (items 48 and 49).
+
+## 1. Your laptop can be turned into an AirTag (nRootTag)
+- **Title:** Your Laptop Can Be Turned Into an AirTag 📍
+- **Length:** 75.5 s
+- **Hook:** "Your laptop can be turned into an AirTag... without anyone touching it."
+- **Summary:** AirTags have no GPS; they call out over Bluetooth, and passing iPhones report where they are. It's like a lost dog's collar number: strangers call it in, and only the owner learns where. A bad app can make a laptop call out too, but the number must match its Bluetooth address (term 1). The trick from George Mason University (USENIX Security 2025) is to try numbers until one fits: brute force (term 2). With 200 rented graphics cards, that takes about 3 minutes and $2. Twist: a game console on a plane gave away the flight number. Catch: Windows and Android also need a second infected device nearby. Payoff: Apple confirmed it.
+- **Files:** `videos/2026-12-25-laptop-airtag/video.mp4`, `videos/2026-12-25-laptop-airtag/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −2.0 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **I couldn't check whether Apple has fixed this.** The paper only says Apple confirmed it, and Apple's site was blocked here. Please look at Apple's security updates before approving. If it's fixed, add that to the description. (b) "Without anyone touching it" is true, but a bad app must already be running. The video says so 20 seconds in, and the cover says "needs a bad app". (c) No attack in the wild is known, and I didn't invent one. (d) It uses the name AirTag, with no Apple logos or product images. (e) The paper's way of avoiding stalking alerts is left out on purpose.
+
+## 2. Some AI voices have a throat like a straw (deepfake detection)
+- **Title:** Some AI Voices Have a Throat Like a Straw 🥤
+- **Length:** 77.2 s
+- **Hook:** "Some AI voices have a throat problem... it's shaped like a drinking straw."
+- **Summary:** Your tongue, jaw and lips bend the airway that shapes your voice: the vocal tract (term 1). Researchers at the University of Florida (USENIX Security 2022) worked backwards from a recording to the airway behind it. Real voices gave human shapes. A cloned voice, or deepfake (term 2), gave a thin tube like a drinking straw. It caught 99.5% of fakes. Twist: another company's AI got past until they retuned it. Payoff: a company reportedly paid a scammer in 2019 because of a fake CEO voice. Reveal: Rio and Mina are AI voices too. Fix: hang up and call back on a number you know.
+- **Files:** `videos/2026-12-25-ai-voice-straw/video.mp4`, `videos/2026-12-25-ai-voice-straw/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −3.0 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **Are you happy with the characters saying they're AI?** It's honest and should bring comments, but it's a choice about your brand. (b) The study is from 2022 and older voice tools, so it may not hold for today's. The title says "some", and the description gives the year. (c) The straw comes from one worked example ("doh"), though the paper says similar errors appeared in over 350 sound pairs. (d) The 2019 CEO case is taken from the paper, which cites the Wall Street Journal. I didn't read the article, so the video says "reportedly".
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, or clones anyone's voice, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Pin a question on the AI-voice Short:** "Did you know we were AI before we said it? Be honest." It's easy to answer, and comments help the Short get shown more.
+2. **Start a "How They Found You" playlist** with the laptop Short, PowerSpy (location from battery data) and WhatsApp guessing. Add the playlist link to each description, so one view can lead to the next.
+
+## Notes
+- **43 finished Shorts are now waiting for review** (41 from earlier batches plus these 2). At 2 a day that's about 3 weeks of posts. Approving a batch would help the channel more than new renders.
+- Candidates in BRIEF.md: 10. New: tyre-pressure sensors that broadcast a fixed ID (USENIX Security 2010).
+- Both covers now carry the ◆ 0xLore brand, as BRIEF.md asks. The template's cover code didn't add it, so earlier covers may be missing it.
+
+---
+
+# Earlier batch: 2026-12-24 (WhatsApp guessing, mouse hears you), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
