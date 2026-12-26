@@ -1,4 +1,41 @@
-# Review batch: 2026-12-25
+# Review batch: 2026-12-26
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both papers loaded in full, and both are about things people use every day. **The charger Short** speaks to anyone who charges a phone while travelling, has a clear picture (a burglar who answers your own door), a surprising speed (less than half a blink), a creepy twist and a confirmed disclosure with bug numbers. It was newly researched this run. **The tire Short** starts from a fact most drivers don't know, has a simple analogy (a name tag that never changes), a highway test and a tire computer that really broke. The other candidates were weaker: AquaSonic repeats the hard-drive topic, SonarSnoop's venue is unconfirmed, and several older ones have been blocked. Both picks are under "Backlog" in BRIEF.md (items 51 and 50).
+
+## 1. A fake charger can press "Allow" on your phone (ChoiceJacking)
+- **Title:** A Fake Charger Can Press "Allow" on Your Phone 🔌
+- **Length:** 74.7 s
+- **Hook:** "A fake charger can press allow on your phone... all by itself."
+- **Summary:** One cable carries power and data. Years ago a rigged charger could take your files: juice jacking (term 1). So phones began to ask first, like a locked door. But phones also trusted keyboards on the same port. Researchers at Graz University of Technology (USENIX Security 2025) built a charger that asks for your files, then acts as a keyboard and presses "yes": choicejacking (term 2). Fastest time: 133 ms. Twist: by measuring power use, it could tell when one phone was on a call. All 11 devices fell for it, but most had to be unlocked. Payoff: all but one maker confirmed it. Fix: update, use your own charger, and keep the phone locked on a strange one.
+- **Files:** `videos/2026-12-26-fake-charger-presses-allow/video.mp4`, `videos/2026-12-26-fake-charger-presses-allow/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −2.3 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **I couldn't confirm which phone versions are fixed.** Apple's and Google's bulletins were blocked here. The public bug record for CVE-2025-24193 says iOS 18.4 fixed a matching USB photo bug, but it doesn't name this team. News reports I saw in search results say some Android 15 phones were still not fully fixed. Please check before approving, and add the versions to the description if you can. (b) The iPhone itself wasn't tested; the Apple device was an iPad, and the video says so on screen. (c) "It knows you're on a call" was shown on one phone model. (d) No attack in the wild is known to me, and I didn't invent one.
+
+## 2. Your tires can broadcast an ID (tire pressure sensors)
+- **Title:** Your Tires Can Broadcast an ID, and Strangers Can Listen 🛞
+- **Length:** 72.8 s
+- **Hook:** "Your tires can broadcast an ID number... and strangers can listen in."
+- **Summary:** Many cars have a small radio sensor in each wheel that tells the dashboard the tire pressure. So cars don't mix up their tires, each sensor sends a number, like a name tag that never changes. It wasn't encrypted (term 1), and could be read from up to 40 m away. Twist: the test car believed whatever it heard. Researchers from South Carolina and Rutgers (USENIX Security 2010) lit its warning light from the next lane: spoofing (term 2). Payoff: after two days of tests the tire computer crashed and a dealer had to replace it. Reality check: one message a minute, and the study is from 2010. Fix: don't ignore the light, but stop somewhere safe and busy.
+- **Files:** `videos/2026-12-26-tires-broadcast-id/video.mp4`, `videos/2026-12-26-tires-broadcast-id/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −3.0 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **The study is old.** The video says so, and says newer cars may differ. A 2026 follow-up ("Can't Hide Your Stride", IEEE WONS 2026) reportedly logged over 20,000 cars, but its paper was blocked here, so it isn't used. If you can open it, a pinned comment or a follow-up Short would be worthwhile. (b) The cover says "Your tires have an ID"; that's true of cars with radio sensors, not all cars, and the video says "many can". (c) It uses the American spelling "tires"; "tyre pressure" is in the tags. (d) The closing road-safety advice is general advice, not from the paper.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Post the charger Short just before a travel peak** (a Thursday or Friday before a holiday weekend, 16:00), with the pinned comment "Have you ever used a free charger at an airport?" It's a yes/no question almost anyone can answer.
+2. **Start a "Your Car Is Talking" playlist** with the tire Short and the car-CD-song Short, and link each one in the other's description. Car owners are a new audience for the channel.
+
+## Notes
+- **45 finished Shorts are now waiting for review** (43 from earlier batches plus these 2). At 2 a day that's about 3 weeks of posts. Approving a batch would help the channel more than new renders.
+- New candidates in BRIEF.md: rental scooters with guessable numbers (USENIX Security 2024) and headphones overheard through a wall (USENIX Security 2026).
+
+---
+
+# Earlier batch: 2026-12-25 (laptop as AirTag, AI voice straw), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
