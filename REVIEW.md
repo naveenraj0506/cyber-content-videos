@@ -1,4 +1,41 @@
-# Review batch: 2026-12-26
+# Review batch: 2026-12-27
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both papers loaded in full, and both start from something people use every day. **The headphones Short** has a private-feeling hook, a clear picture (your sound hitches a ride on a truck), a line viewers will recognise (221B Baker Street), a twist where the attacker talks back, and a real spy gadget as the payoff. The paper is from August 2026, so few channels are likely to have covered it. **The rental-bike Short** opens with a stranger stopping your bike mid-ride, has a simple analogy (a hotel desk that never checks whose room it is), and ends with fixes that really happened. The other candidates were weaker: AquaSonic repeats the hard-drive topic, SonarSnoop's and Fansmitter's venues are unconfirmed, and several older ones have been blocked. Both picks are under "Backlog" in BRIEF.md (items 53 and 52).
+
+## 1. Someone next door could hear your headphones (InjectEave)
+- **Title:** Someone Next Door Could Hear Your Headphones 🎧
+- **Length:** 71.2 s
+- **Hook:** "Someone next door could hear your headphones... through a wall."
+- **Summary:** Headphones need an amplifier (term 1), but its sound signal is too weak to leak far. So the attacker beams in a radio wave, like an empty truck. Inside the amplifier your sound hops on, and the wave carries it back out: a side channel (term 2). Researchers in Hong Kong and Guangzhou (USENIX Security 2026) did it through 30 cm of concrete. Twist: on a desk phone they also slipped a cloned boss's voice into the call. Payoff: spies used a cousin of this trick in the mid-1900s, a bug with no battery called The Thing. Fix: for a secret call, turn the volume down.
+- **Files:** `videos/2026-12-27-headphones-through-wall/video.mp4`, `videos/2026-12-27-headphones-through-wall/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −1.8 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **The makers hadn't replied** to the researchers when the paper came out, so I can't say whether anything is fixed. The description says so. (b) The wall test used one wireless model, and 30 m was a separate test with extra power. Both are stated on screen. (c) The NSA and CIA pages about The Thing were blocked here, so the video says only what two research papers support and leaves out the famous details (the carved seal, the ambassador). (d) Turning the volume down reduces the leak but doesn't stop it.
+
+## 2. A stranger could stop some rental bikes by guessing a number
+- **Title:** A Stranger Could Stop Some Rental Bikes by Guessing a Number 🚲
+- **Length:** 77.5 s
+- **Hook:** "A stranger could stop some rental bikes mid-ride... by guessing a number."
+- **Summary:** The square code on a rental bike holds its serial number (term 1). Many are short and follow a pattern, so you can guess the rest. That's harmless alone. The real hole is like a hotel desk that hands any guest any key: the missing check is access control (term 2). In three e-bike apps, a stranger's account could switch off your ride. Twist: a remote lock could stop the wheels suddenly. The study (led by Tsinghua University, USENIX Security 2024) found guessable numbers in 56 of 92 apps, and one scooter app gave free rides through exposed test accounts. Good news: the first 28 app bugs were fixed. Fix: if your ride slows by itself, pull over and report it.
+- **Files:** `videos/2026-12-27-rental-bike-number/video.mp4`, `videos/2026-12-27-rental-bike-number/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −3.7 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **The hook is a "could".** The paper shows an account could stop another user's active bike and warns what that means mid-ride. It doesn't report anyone being stopped or hurt, and the video says so. (b) Guessing the number isn't enough by itself; the app must also skip the ownership check. The video explains this, but the title and cover are shorter. (c) Four bugs in non-Chinese scooter apps had only been acknowledged when the paper came out, and the authors' tracking page was blocked here, so I couldn't check today's status. The video names no companies. (d) It shares the "guessing numbers" idea with the WhatsApp Short, so post them at least a week apart.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Start a "Through the Wall" playlist** with the headphones, printer-acoustics, Lamphone and keyboard-radio Shorts. They share one question, "what can someone hear from outside the room?", so one view can lead to the next.
+2. **Pin a poll-style comment on the bike Short:** "Bike, scooter or neither: what do you rent?" It's a one-word answer, and commuters are a new audience. The 10:00 weekday slot suits it.
+
+## Notes
+- **47 finished Shorts are now waiting for review** (45 from earlier batches plus these 2). At 2 a day that's over 3 weeks of posts. Approving a batch would help the channel more than new renders.
+- New candidates in BRIEF.md: laptop microphones that leak as radio, and USB hubs that reveal what other devices are doing (both USENIX Security 2025).
+
+---
+
+# Earlier batch: 2026-12-26 (fake charger, tire IDs), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
