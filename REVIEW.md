@@ -1,4 +1,42 @@
-# Review batch: 2026-12-27
+# Review batch: 2026-12-28
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both were newly researched this run, and both papers loaded in full. **The TV Short** is about something in most living rooms, has an analogy everyone knows (apps that name a song), a twist people can check at home (it still tracks when the TV is only a laptop screen), and a fix that takes a minute and was shown to work. **The DNA Short** has the strongest "wait, what?" hook on the list, brings in science viewers, and has two honest turns: the team planted the bug, but then found real ones. The existing candidates were weaker: the laptop-microphone topic is too close to the headphones Short, USB hubs are harder to picture, AquaSonic repeats the hard-drive topic, and several older ones have been blocked. Both picks are under "Backlog" in BRIEF.md (items 56 and 57).
+
+## 1. Your TV may be taking snapshots of its own screen (automatic content recognition)
+- **Title:** Your TV May Be Taking Snapshots of Its Own Screen 📺
+- **Length:** 78.4 s
+- **Hook:** "Your TV may be taking snapshots of its own screen... while you watch."
+- **Summary:** Like an app that names a song, many smart TVs can name what's on their screen. The TV grabs frames, turns them into a fingerprint (term 1), and the maker matches it with a library of shows and ads: automatic content recognition (term 2). Researchers from University College London, UC Davis and UC3M (ACM IMC 2024) tested two big brands. Twist: it kept going with a laptop or console plugged in, yet went quiet inside Netflix and YouTube. Payoff: US regulators sued Vizio over this in 2017. Fix: turn off "viewing information"; the tracking traffic then stopped completely.
+- **Files:** `videos/2026-12-28-tv-takes-snapshots/video.mp4`, `videos/2026-12-28-tv-takes-snapshots/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −0.5 dBFS (higher than usual); one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **The researchers couldn't read the messages,** only when and how much was sent. The video says so. (b) The Vizio case comes from the paper's account of it; the FTC's own page was blocked here. (c) **There is newer news I left out.** Search summaries of the Texas Attorney General's press releases say Samsung (February 2026) and LG (May 2026) agreed to ask Texans before collecting this data. The site was blocked here, so please check it; it would make a good pinned comment. (d) The tests are from 2024, and menus change. The description says setting names vary. (e) The video names Vizio, Netflix and YouTube. Samsung and LG are named only in the description.
+
+## 2. Scientists hid a hack inside real DNA
+- **Title:** Scientists Hid a Hack Inside Real DNA 🧬
+- **Length:** 79.1 s
+- **Hook:** "Scientists hid a hack inside real DNA... and it took over a computer."
+- **Summary:** DNA is a message in four letters, so computer code can be spelled in it. A DNA sequencer (term 1) turns the strand into a text file, and software opens it. The piece was too long for its box, spilled over and was obeyed: a buffer overflow (term 2). The University of Washington team (USENIX Security 2017) got remote control, with $89 of DNA. Twist: they had planted that bug and switched off protections. But 3 of 13 real DNA programs had the same kind of bug. Payoff: 37 copies of their hack turned up in another team's results. Lesson: check everything you read, even from a test tube.
+- **Files:** `videos/2026-12-28-hack-inside-dna/video.mp4`, `videos/2026-12-28-hack-inside-dna/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −1.6 dBFS; one frame per second reviewed for a preview and the final video, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **The title and cover don't say it was a lab test on a computer the team weakened itself.** The video says so clearly at about 0:48, and the description says so too. (b) It's a 2017 study, so the video shows the year, and I didn't check whether the three programs are fixed. (c) No real-world attack like this is known to me, and I didn't invent one; the 37 stray copies are the real incident. (d) "DNA made to order" shouldn't trigger any policy issue, but it is the one science-lab topic on the channel.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Post the TV Short this week, in a 16:00 slot.** New TVs are being set up after the holidays, and the fix is easy to pass on. Pin: "Did you find the setting? Tell us your TV brand and what it's called." The answers help other viewers and bring them back.
+2. **Start an "Impossible Hacks" playlist** with the DNA, car-CD-song, hard-drive-song and Light Commands Shorts. They all make people ask "that can't be real, can it?", which suits sharing.
+
+## Notes
+- **49 finished Shorts are now waiting for review** (47 from earlier batches plus these 2). At 2 a day that's over 3 weeks of posts. Approving a batch would help the channel more than new renders.
+- Both videos run a little over the 60 to 75 s sweet spot.
+- New candidate in BRIEF.md: TapTrap, an Android trick that hides a permission box behind an animation (USENIX Security 2025).
+
+---
+
+# Earlier batch: 2026-12-27 (headphones through a wall, rental bike number), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
