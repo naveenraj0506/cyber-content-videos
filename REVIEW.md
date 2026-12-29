@@ -1,4 +1,42 @@
-# Review batch: 2026-12-28
+# Review batch: 2026-12-29
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both were newly researched this run, and both main papers loaded in full. **The PIN Short** is about something almost everyone does, challenges a habit people trust, and ends with a fix they can use today. **The satellite Short** has a very visual "wait, what?" hook, a recent disclosure (October 2025), a household name that fixed the problem, and a twist (TV shows were better protected than phone calls). The existing candidates were weaker: the laptop-microphone topic is too close to the headphones Short, USB hubs are harder to picture, TapTrap needs a gap after the fake-charger Short, and several older ones have been blocked. Both picks are under "Backlog" in BRIEF.md (items 59 and 60).
+
+## 1. You cover your PIN. Is it enough?
+- **Title:** You Cover Your PIN. Is It Enough? 🏧
+- **Length:** 63.7 s
+- **Hook:** "Covering your PIN at the cash machine may not be enough."
+- **Summary:** Like a puppet, a covered hand still shows how the hidden fingers move, and the beeps show when. Researchers in Padua and Delft (USENIX Security 2022) filmed 58 volunteers and trained a neural network (term 1). In three tries it guessed 30% of 5-digit and 41% of 4-digit PINs; people got about 8%. Twist: how you cover matters. A hand on its side: 53% guessed. A hand raised over the whole pad: 7%. Payoff: New York police really have found skimmers (term 2) working with cameras hidden behind the lights. Fix: make a roof over every key.
+- **Files:** `videos/2026-12-29-cover-your-pin/video.mp4`, `videos/2026-12-29-cover-your-pin/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −3.0 dBFS; preview frames of each scene and one frame per second of the final video reviewed, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **53% and 7% come from the study's best-scoring set-up, with a small test group.** Other set-ups gave 30% vs 12% and 12% vs 10%. The advice holds in all three, but the gap is smaller. The screen notes the small group. (b) It was a simulated machine, and I found no evidence that criminals use this software. The video says "test machine" but doesn't say outright that no real cases are known. (c) The police cases are from 2016 and 2017, as shown on screen. (d) The "hand on its side" drawing is simplified and leaves more keys visible than a careful person would.
+
+## 2. Private phone calls were raining down from space
+- **Title:** Private Phone Calls Were Raining Down From Space 🛰️
+- **Length:** 66.4 s
+- **Hook:** "Private phone calls were raining down from space... with no lock on them."
+- **Summary:** Remote phone towers send calls by satellite, a hop called backhaul (term 1). But a satellite is like someone shouting from a rooftop. Researchers at UC San Diego and Maryland (ACM CCS 2025) used about $650 of parts to scan 39 satellites. Half of the links had no lock. In nine hours they saw 2,711 T-Mobile users' numbers, plus texts and calls, so they stopped and called their lawyers. Twist: satellite TV has been locked for decades. The missing lock is encryption (term 2). Payoff: T-Mobile quickly fixed it. Fix: use an end-to-end encrypted app for private calls.
+- **Files:** `videos/2026-12-29-calls-from-space/video.mp4`, `videos/2026-12-29-calls-from-space/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.1 LUFS, peak −3.4 dBFS; preview frames of each scene and one frame per second of the final video reviewed, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **It names T-Mobile.** The paper does too, and the video says it fixed the problem quickly. (b) The title doesn't say it affected only calls through certain remote towers. The video and description do. (c) The project website was blocked here, so I couldn't check which other companies have fixed their links. (d) This story had press coverage in October 2025, so it's less hidden than most. (e) Please listen to the word "backhaul"; I spelled it differently for the voice.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Start a "Try This Today" playlist** with the PIN, TV and fake-charger Shorts. Each ends with something viewers can do in a minute, which suits saving and sharing with family.
+2. **Pin a question on the PIN Short:** "Be honest: side hand, roof hand, or no hand?" It's quick to answer. Post it on a weekday at 16:00, the strongest slot.
+
+## Notes
+- **51 finished Shorts are now waiting for review** (49 from earlier batches plus these 2). At 2 a day that's over 3 weeks of posts. Approving a batch would help the channel more than new renders.
+- Both videos are inside the 60 to 75 s sweet spot.
+- New candidates in BRIEF.md: Wi-Fi routers whose location can be looked up (University of Maryland), and wireless bike gears that can be shifted by someone else (USENIX WOOT 2024).
+
+---
+
+# Earlier batch: 2026-12-28 (TV snapshots, hack inside DNA), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
