@@ -1,4 +1,42 @@
-# Review batch: 2026-12-29
+# Review batch: 2026-12-30
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both papers load in full, and each has a hook anyone gets. **The router Short** is about a box in almost every home, has a twist that includes everyone (you don't need an Apple device), and ends with a fix that takes a minute. **The bike Short** has a clear twist (the message was encrypted, and it didn't matter), a memorable analogy (a parrot at the door), and brings in cycling fans. The other candidates were weaker: TapTrap needs a gap after the fake-charger Short, the laptop-microphone topic is too close to the headphones Short, USB hubs are harder to picture, and several older ones have been blocked. Both picks are under "Backlog" in BRIEF.md (items 61 and 62).
+
+## 1. Your Wi-Fi router may be on a world map
+- **Title:** Your Wi-Fi Router May Be on a World Map 🗺️
+- **Length:** 61.1 s
+- **Hook:** "Your router may be on a world map... that anyone could search."
+- **Summary:** Phones use Wi-Fi routers the way sailors use lighthouses. Each router calls out an ID number, the BSSID (term 1), and passing phones report the number and the place. Apple's list told anyone where a router was. Two University of Maryland researchers guessed numbers, and each hit also gave up to 400 neighbors: over 2 billion in a year. Twist: a neighbor's iPhone is enough, and a router you take along shows up at your new home. Payoff: Apple added an opt-out after their report, and Starlink had begun shuffling its routers' numbers. Fix: add "_nomap" to your Wi-Fi name, and get a new router when you move.
+- **Files:** `videos/2026-12-30-router-on-the-map/video.mp4`, `videos/2026-12-30-router-on-the-map/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −0.8 dBFS; preview frames of each scene and one frame per second of the final video reviewed, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **Apple may have tightened access since the 2024 paper.** I couldn't check, so the video uses the past tense and the description says rules may have changed. (b) Apple's own help page was blocked here. The "_nomap" advice comes from the paper; a search summary of Apple's page agrees and adds that it doesn't work for hidden networks. That would make a good pinned comment. (c) It names Apple, Google and Starlink, as the paper does. (d) "Two billion" counts IDs; one router can have several. The screen says so. (e) I couldn't open a page confirming the venue (search results say IEEE S&P 2024), so the video names only the university and year.
+
+## 2. A stranger could shift your bike's gears
+- **Title:** A Stranger Could Shift Your Bike's Gears 🚴
+- **Length:** 63.6 s
+- **Hook:** "This bike could change gear... because a stranger told it to."
+- **Summary:** Some high-end bikes shift by radio. The message was scrambled, so nobody could read or fake it. Twist: you don't need to. Like a parrot repeating "open the door", a recording works just as well: a replay attack (term 1). Researchers from Northeastern and UC San Diego (USENIX WOOT 2024) did it to Shimano gears from up to 10 meters, and a recording still worked two months later. In a race, two recordings would be enough to control a rival's gears. The cure is the rolling code (term 2) used by many car keys. Payoff: Shimano confirmed the problem and began work on a fix. Tip: update your bike.
+- **Files:** `videos/2026-12-30-bike-gears-replay/video.mp4`, `videos/2026-12-30-bike-gears-replay/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −2.4 dBFS; preview frames of each scene and one frame per second of the final video reviewed, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **A fix has probably shipped.** Press reports say Shimano released new firmware from August 2024, but its site was blocked here, so the video says only that work on a fix began. (b) The title says "your bike's gears", but only wireless ones are affected; the video says "some fancy ones" straight away. (c) It was a lab test on Shimano's 105 and Dura-Ace gears. I found no real race where it happened, and the screen says so. (d) Please listen to the word "Shimano"; I spelled it differently for the voice. (e) Its title is close to the rental-bike Short's, so post them a few weeks apart.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Pin the fix on the router Short:** "Add _nomap to the very end of your Wi-Fi name, then reconnect your devices. Did you rename yours?" People can copy it, and it invites replies.
+2. **Post the bike Short during a big race week** (the spring classics start around March, the Tour de France is in July). Cycling fans are searching then, and it also creates the gap from the rental-bike Short.
+
+## Notes
+- **53 finished Shorts are now waiting for review** (51 from earlier batches plus these 2). At 2 a day that's almost 4 weeks of posts. Approving a batch would help the channel more than new renders.
+- Both videos are inside the 60 to 75 s sweet spot.
+- New candidate in BRIEF.md: US freight-train brakes that accepted radio commands from anyone (CVE-2025-1727, CISA advisory).
+
+---
+
+# Earlier batch: 2026-12-29 (cover your PIN, calls from space), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
