@@ -1,4 +1,42 @@
-# Review batch: 2026-12-30
+# Review batch: 2026-12-31
+
+Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
+
+**Why these two:** both were newly researched this run, and both are about something people do every week. **The key Short** starts from a sound everyone knows, has a simple analogy (a music box), a twist (sound isn't enough, so add video) and a funny, useful payoff (jingling keys help, singing doesn't). **The gas-pump Short** is about people's money, has a real police result (64 skimmers recovered) and a neat reversal: the thief's shortcut gives the hiding place away. The other candidates were weaker: TapTrap needs a gap after the fake-charger Short, the train-brake topic needs one after the bike Short, the laptop-microphone topic is too close to the headphones Short, and several older ones have been blocked. Both picks are under "Backlog" in BRIEF.md (items 64 and 65).
+
+## 1. The sound of your key can help copy it
+- **Title:** The Sound of Your Key Can Help Copy It 🔑
+- **Length:** 69.5 s
+- **Hook:** "The sound of your key... could help a stranger copy it."
+- **Summary:** Pins in a lock click as they drop off the bumps on your key, like a music box. The cuts are really a number, the keycode (term 1), and the clicks leak part of it: a side channel (term 2). A team led from Singapore (USENIX Security 2021) recorded over 3,600 key insertions, and sound alone ruled out three in four keys. Twist: adding what a blurry video shows cut the list to about 60, and under ten for 6 of 75 keys. Talking and barking didn't hide the clicks, but other jingling keys made it much harder. Payoff: a 2008 team had already worked out keys from pictures. Fix: keep keys on a bunch and out of photos.
+- **Files:** `videos/2026-12-31-sound-of-your-key/video.mp4`, `videos/2026-12-31-sound-of-your-key/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −0.8 dBFS; preview frames of each scene and one frame per second of the final video reviewed, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **It was a lab test, and I found no real burglary that used it.** The video says so. The title says "can help copy", not "can copy". (b) The video step was partly simulated, which only the description says. (c) The right key was on the short list 92% of the time, shown on screen. (d) I couldn't open the 2008 paper, so that line rests on the 2021 paper's account of it. (e) The advice to use a bunch of keys follows from the results; the authors don't give it as a tip.
+
+## 2. This gas pump could be copying your card
+- **Title:** This Gas Pump Could Be Copying Your Card ⛽
+- **Length:** 68.9 s
+- **Hook:** "This gas pump could be copying your card... and it looks completely normal."
+- **Summary:** Some thieves hide a skimmer (term 1) inside the pump, on the wires behind the card slot, so there's nothing to spot. It uses the pump's power and can stay for up to six months. Many have Bluetooth, so the thief collects card numbers from a parked car. Twist: Bluetooth answers when called, like Marco Polo. Researchers (USENIX Security 2019) scanned 1,185 gas stations in six states and found 64 skimmers, all recovered by police. A phone scan isn't a safe check, though: harmless gadgets answer too, and the cash-machine skimmers New York police found had no wireless. Fix: pay inside and check your statement.
+- **Files:** `videos/2026-12-31-gas-pump-skimmer/video.mp4`, `videos/2026-12-31-gas-pump-skimmer/cover.jpg` (script, sources and metadata in `script.md`)
+- **QA:** pre-render checks PASS; 1080×1920, SAR 1:1, 30 fps, H.264 High yuv420p; AAC LC 48 kHz stereo; −14.2 LUFS, peak −1.1 dBFS; preview frames of each scene and one frame per second of the final video reviewed, plus the cover. Fixes are listed in script.md. The audio was measured but not listened to.
+- **Unsure about:** (a) **The studies are from 2018 and 2019.** Newer pumps may take chip or tap payments, which I didn't research. The description says pumps have changed. (b) The 2019 paper's PDF was blocked here, so its facts come from the official abstract. (c) "Six months" is the longest case police described, not the average; the screen says so. (d) Paying inside isn't perfect, since shop terminals can be skimmed too. Only the description says that. (e) The PIN Short also mentions skimmers, so post them a few weeks apart.
+
+## AI-content disclosure
+Both videos use synthetic narration (Kokoro TTS) and code-generated cartoon visuals. Neither shows real people or real footage, so YouTube's altered-content label isn't strictly required, but I recommend ticking **"Altered or synthetic content: Yes"** at upload to be safe. This is noted in each script.md.
+
+## Growth ideas
+1. **Post the gas-pump Short just before a travel weekend.** More people are filling up, and it's easy to send to family. Pin: "Do you pay at the pump or inside?"
+2. **Pin a one-word question on the key Short:** "How many keys are on your ring?" Anyone can answer it, and the answer ties back to the payoff.
+
+## Notes
+- **55 finished Shorts are now waiting for review** (53 from earlier batches plus these 2). At 2 a day that's almost 4 weeks of posts. Approving a batch would help the channel more than new renders.
+- Both videos are inside the 60 to 75 s sweet spot.
+- New candidate in BRIEF.md: old phone numbers that still open their previous owner's accounts (Princeton). It has a strong hook, but the paper was blocked here.
+
+---
+
+# Earlier batch: 2026-12-30 (router on the map, bike gears), still awaiting review
 
 Two new Shorts are rendered and QA-checked. Nothing is published or scheduled. Reply in Claude to approve.
 
